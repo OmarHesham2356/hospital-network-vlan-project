@@ -13,7 +13,7 @@ Place these devices in the logical workspace. Use the **exact display names** so
 | Device | Packet Tracer model | Count | Notes |
 | --- | --- | --- | --- |
 | `R1-HOSPITAL` | Cisco 2911 | 1 | No extra modules needed; uses onboard `GigabitEthernet0/0` |
-| `SW1-CORE` | Cisco 2960-24TT | 1 | Core/distribution switch |
+| `SW1-CORE` | Cisco 2960-24TT | 1 | Core/distribution switch; uses both Gigabit ports plus `Fa0/24` for its three trunks |
 | `SW2-ACCESS` | Cisco 2960-24TT | 1 | Access switch for Administration and Reception |
 | `SW3-ACCESS` | Cisco 2960-24TT | 1 | Access switch for Laboratory and Patient Services |
 | `Admin-PC1`, `Admin-PC2` | PC-PT | 2 | Administration, VLAN 10 |
@@ -31,7 +31,7 @@ Connect the devices **port by port**. After selecting the first device, choose t
 | --- | --- | --- | --- | --- | --- | --- |
 | L1 | `R1-HOSPITAL` | `GigabitEthernet0/0` | `SW1-CORE` | `GigabitEthernet0/1` | Copper Straight-Through | Router-on-a-Stick 802.1Q trunk |
 | L2 | `SW1-CORE` | `GigabitEthernet0/2` | `SW2-ACCESS` | `GigabitEthernet0/1` | Copper Cross-Over | Trunk for VLANs 10, 20, 99 |
-| L3 | `SW1-CORE` | `GigabitEthernet0/3` | `SW3-ACCESS` | `GigabitEthernet0/1` | Copper Cross-Over | Trunk for VLANs 30, 40, 99 |
+| L3 | `SW1-CORE` | `FastEthernet0/24` | `SW3-ACCESS` | `GigabitEthernet0/1` | Copper Cross-Over | Trunk for VLANs 30, 40, 99 (100 Mbps) |
 | L4 | `SW2-ACCESS` | `FastEthernet0/1` | `Admin-PC1` | `FastEthernet0` | Copper Straight-Through | Access VLAN 10 |
 | L5 | `SW2-ACCESS` | `FastEthernet0/2` | `Admin-PC2` | `FastEthernet0` | Copper Straight-Through | Access VLAN 10 |
 | L6 | `SW2-ACCESS` | `FastEthernet0/3` | `Reception-PC1` | `FastEthernet0` | Copper Straight-Through | Access VLAN 20 |
@@ -41,7 +41,9 @@ Connect the devices **port by port**. After selecting the first device, choose t
 | L10 | `SW3-ACCESS` | `FastEthernet0/3` | `Patient-PC1` | `FastEthernet0` | Copper Straight-Through | Access VLAN 40 |
 | L11 | `SW3-ACCESS` | `FastEthernet0/4` | `Patient-PC2` | `FastEthernet0` | Copper Straight-Through | Access VLAN 40 |
 
-`SW1` ports `FastEthernet0/1`–`24` and `GigabitEthernet0/4` stay empty. On `SW2` and `SW3`, ports `FastEthernet0/5`–`24` and `GigabitEthernet0/2` stay empty. The configurations shut those unused ports down.
+`SW1` ports `FastEthernet0/1`–`23` stay empty. Its `GigabitEthernet0/1`, `GigabitEthernet0/2`, and `FastEthernet0/24` ports are all used as trunks. On `SW2` and `SW3`, ports `FastEthernet0/5`–`24` and `GigabitEthernet0/2` stay empty. The configurations shut those unused ports down.
+
+> **Why L3 uses `Fa0/24`:** the Cisco 2960-24TT has only two Gigabit ports (`G0/1` and `G0/2`). They carry the trunks to `R1` and `SW2`; the third trunk to `SW3` uses `Fa0/24` at 100 Mbps, which still supports 802.1Q trunking. Do not try to select `G0/3` or `G0/4` in Packet Tracer.
 
 ## Build steps
 

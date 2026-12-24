@@ -57,7 +57,7 @@ This document turns the project plan into day-to-day team actions. Every member 
 - [ ] Apply `configs/SW1-CORE.cfg`, `configs/SW2-ACCESS.cfg`, and `configs/SW3-ACCESS.cfg` (or verify Yahia's application of them).
 - [ ] Confirm every VLAN name and ID matches the design on every switch.
 - [ ] Confirm access ports: `SW2 Fa0/1`–`Fa0/2` VLAN 10, `SW2 Fa0/3`–`Fa0/4` VLAN 20, `SW3 Fa0/1`–`Fa0/2` VLAN 30, `SW3 Fa0/3`–`Fa0/4` VLAN 40.
-- [ ] Confirm trunks: native VLAN 99 and allowed lists as designed. Remember `SW1 G0/1` only becomes a trunk after `R1 G0/0` is enabled.
+- [ ] Confirm trunks: native VLAN 99 and allowed lists as designed. Remember `SW1 G0/1` only becomes a trunk after `R1 G0/0` is enabled, and `SW1 Fa0/24` is the 100 Mbps trunk to `SW3` because the 2960-24TT has only `G0/1` and `G0/2`.
 - [ ] Confirm unused ports are shut down in VLAN 999.
 - [ ] Run and explain `show vlan brief`, `show interfaces trunk`, `show interfaces status`.
 - [ ] Capture and name screenshots in `screenshots/switches/`.

@@ -51,7 +51,7 @@ flowchart TB
 
     R1 ---|"L1: G0/0 ↔ G0/1<br/>trunk 10,20,30,40,99"| SW1
     SW1 ---|"L2: G0/2 ↔ G0/1<br/>trunk 10,20,99"| SW2
-    SW1 ---|"L3: G0/3 ↔ G0/1<br/>trunk 30,40,99"| SW3
+    SW1 ---|"L3: Fa0/24 ↔ G0/1<br/>trunk 30,40,99 (100 Mbps)"| SW3
     A1 --- SW2
     A2 --- SW2
     RCP1 --- SW2
@@ -76,8 +76,8 @@ flowchart TB
                           VLANs 10,20,30,40,99
                                     |
                               G0/1 [SW1-CORE]
-                     G0/2 /                      \ G0/3
-         L2: trunk 10,20,99 /                      \ L3: trunk 30,40,99
+                     G0/2 /                      \ Fa0/24
+         L2: trunk 10,20,99 /                      \ L3: trunk 30,40,99 (100 Mbps)
                          /                          \
               G0/1 [SW2-ACCESS]              G0/1 [SW3-ACCESS]
           Fa0/1-2        Fa0/3-4          Fa0/1-2        Fa0/3-4
@@ -93,6 +93,7 @@ flowchart TB
 | --- | --- |
 | One VLAN and `/24` subnet per department | Gives each department a separate broadcast domain and a simple, consistent addressing plan. |
 | Core/access switch design | `SW1-CORE` centralizes trunks; `SW2-ACCESS` and `SW3-ACCESS` group two departments each. Port assignments are easy to explain and test. |
+| Third core trunk on FastEthernet | The Cisco 2960-24TT has only two Gigabit ports (`G0/1` and `G0/2`). They connect to `R1` (`G0/1`) and `SW2` (`G0/2`), so the trunk to `SW3` uses `Fa0/24`. FastEthernet supports 802.1Q trunking at 100 Mbps, which is sufficient for this eight-PC lab. |
 | Router-on-a-Stick | Uses one physical router interface (`G0/0`) with four 802.1Q subinterfaces, matching the VLAN/trunking concepts from Lab 09. |
 | No VTP | VLANs are created manually on all switches. This avoids VTP domain/revision issues and keeps the configuration deterministic. |
 | Native VLAN 99 on all trunks | All untagged trunk traffic belongs to an unused VLAN with no IP addresses. The router's physical `G0/0` has no IP address, so untagged frames are not routed. |
@@ -108,7 +109,7 @@ flowchart TB
 | Device | Model | Role | Interfaces used |
 | --- | --- | --- | --- |
 | `R1-HOSPITAL` | Cisco 2911 | Router-on-a-Stick, DHCP server, ACL enforcement | `G0/0` physical, `G0/0.10`, `G0/0.20`, `G0/0.30`, `G0/0.40` |
-| `SW1-CORE` | Cisco 2960-24TT | Core switch with three trunks | `G0/1`, `G0/2`, `G0/3` |
+| `SW1-CORE` | Cisco 2960-24TT | Core switch with three trunks | `G0/1`, `G0/2`, `Fa0/24` |
 | `SW2-ACCESS` | Cisco 2960-24TT | Access switch for Administration and Reception | `G0/1`, `Fa0/1`–`Fa0/4` |
 | `SW3-ACCESS` | Cisco 2960-24TT | Access switch for Laboratory and Patient Services | `G0/1`, `Fa0/1`–`Fa0/4` |
 | `Admin-PC1`, `Admin-PC2` | PC-PT | Administration clients | `Fa0` each |
@@ -153,7 +154,7 @@ All six VLANs are created on every switch. Only VLANs `10`, `20`, `30`, and `40`
 | --- | --- | --- | --- | --- | --- | --- |
 | L1 | `R1-HOSPITAL` | `G0/0` | `SW1-CORE` | `G0/1` | Copper Straight-Through | 802.1Q trunk (router subinterfaces) |
 | L2 | `SW1-CORE` | `G0/2` | `SW2-ACCESS` | `G0/1` | Copper Cross-Over | 802.1Q trunk |
-| L3 | `SW1-CORE` | `G0/3` | `SW3-ACCESS` | `G0/1` | Copper Cross-Over | 802.1Q trunk |
+| L3 | `SW1-CORE` | `Fa0/24` | `SW3-ACCESS` | `G0/1` | Copper Cross-Over | 802.1Q trunk (100 Mbps) |
 | L4 | `SW2-ACCESS` | `Fa0/1` | `Admin-PC1` | `Fa0` | Copper Straight-Through | Access VLAN 10 |
 | L5 | `SW2-ACCESS` | `Fa0/2` | `Admin-PC2` | `Fa0` | Copper Straight-Through | Access VLAN 10 |
 | L6 | `SW2-ACCESS` | `Fa0/3` | `Reception-PC1` | `Fa0` | Copper Straight-Through | Access VLAN 20 |
@@ -169,7 +170,9 @@ All six VLANs are created on every switch. Only VLANs `10`, `20`, `30`, and `40`
 | --- | --- | --- | --- | --- | --- |
 | `R1 G0/0` ↔ `SW1 G0/1` | `SW1 G0/1` | Trunk | 99 | `10,20,30,40,99` | 10, 20, 30, 40 |
 | `SW1 G0/2` ↔ `SW2 G0/1` | Both | Trunk | 99 | `10,20,99` | 10, 20 |
-| `SW1 G0/3` ↔ `SW3 G0/1` | Both | Trunk | 99 | `30,40,99` | 30, 40 |
+| `SW1 Fa0/24` ↔ `SW3 G0/1` | Both | Trunk | 99 | `30,40,99` | 30, 40 |
+
+The `SW1 Fa0/24` ↔ `SW3 G0/1` trunk negotiates at 100 Mbps. This is intentional: the 2960-24TT has only `G0/1` and `G0/2`, which are used for `R1` and `SW2`.
 
 On `R1`, there is no native-VLAN subinterface. 802.1Q tags from VLANs `10`, `20`, `30`, and `40` are handled by the matching subinterfaces. Any untagged frame reaches the physical `G0/0`, which has no IP address and is not routed.
 
@@ -181,9 +184,10 @@ On `R1`, there is no native-VLAN subinterface. 802.1Q tags from VLANs `10`, `20`
 | --- | --- | --- | --- | --- |
 | `G0/1` | Trunk | Allowed `10,20,30,40,99`; native `99` | `R1-HOSPITAL G0/0` | Router-on-a-Stick trunk |
 | `G0/2` | Trunk | Allowed `10,20,99`; native `99` | `SW2-ACCESS G0/1` | Carries Administration and Reception |
-| `G0/3` | Trunk | Allowed `30,40,99`; native `99` | `SW3-ACCESS G0/1` | Carries Laboratory and Patient Services |
-| `Fa0/1`–`Fa0/24` | Access | VLAN `999` | None | Unused; administratively down |
-| `G0/4` | Access | VLAN `999` | None | Unused; administratively down |
+| `Fa0/24` | Trunk | Allowed `30,40,99`; native `99` | `SW3-ACCESS G0/1` | Carries Laboratory and Patient Services at 100 Mbps |
+| `Fa0/1`–`Fa0/23` | Access | VLAN `999` | None | Unused; administratively down |
+
+`SW1-CORE` has no `G0/3` or `G0/4`: the Cisco 2960-24TT provides only `G0/1` and `G0/2`. Both Gigabit ports are trunks, so the third trunk uses `Fa0/24`.
 
 #### `SW2-ACCESS`
 
@@ -206,7 +210,7 @@ On `R1`, there is no native-VLAN subinterface. 802.1Q tags from VLANs `10`, `20`
 | `Fa0/3` | Access | VLAN 40 | `Patient-PC1` | Patient Services |
 | `Fa0/4` | Access | VLAN 40 | `Patient-PC2` | Patient Services |
 | `Fa0/5`–`Fa0/24` | Access | VLAN `999` | None | Unused; administratively down |
-| `G0/1` | Trunk | Allowed `30,40,99`; native `99` | `SW1-CORE G0/3` | Uplink |
+| `G0/1` | Trunk | Allowed `30,40,99`; native `99` | `SW1-CORE Fa0/24` | Uplink at 100 Mbps |
 | `G0/2` | Access | VLAN `999` | None | Unused; administratively down |
 
 ## 8. Router-on-a-Stick plan
@@ -362,6 +366,7 @@ The reverse direction is blocked independently by `ACL_VLAN30_IN` on `R1 G0/0.30
 
 - The topology is a **single-site IPv4 lab simulation**; no IPv6, WAN/Internet edge, NAT, wireless LAN, or remote-access VPN is included.
 - `R1` and the single core switch are single points of failure. Redundancy (HSRP/VRRP, EtherChannel, dual routers, dual core switches) is outside the scope of this introductory project.
+- The `SW1-CORE ↔ SW3-ACCESS` trunk runs on `SW1 Fa0/24` at 100 Mbps because the 2960-24TT has only two Gigabit ports. This is adequate for the lab but would limit Laboratory and Patient Services traffic in a larger network.
 - No DNS server, email server, or shared application server is present. The PCs only need IP, mask, and gateway for the required tests.
 - The ACLs are stateless extended ACLs, not a stateful firewall. Allowed pairs are therefore permitted symmetrically in both source ACLs.
 - SSH, port security, DHCP snooping, and BPDU Guard are optional hardening extensions and are not part of the baseline configuration.

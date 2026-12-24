@@ -12,7 +12,7 @@ Target length: **12–15 minutes** plus questions. Adjust to your instructor's t
 | 2 | Problem and objectives | Yahia (M1) | 1:15 | Flat hospital network problems; why VLANs; main objective; project scope (1 router, 3 switches, 8 PCs, 4 VLANs) |
 | 3 | Topology | Yahia (M1) | 1:15 | Topology diagram: `R1` on a trunk to `SW1-CORE`, `SW2-ACCESS` for Admin/Reception, `SW3-ACCESS` for Lab/Patient; no PC on core |
 | 4 | VLAN and IP addressing plan | Ahmed (M2) | 1:30 | VLAN table (10/20/30/40), subnets, gateways, support VLANs 99 and 999; native VLAN 99, blackhole 999 |
-| 5 | Switching and trunking | Ahmed (M2) | 1:45 | Access-port table; trunk allowed lists; why `SW2` uplink is pruned to 10,20,99 and `SW3` to 30,40,99; unused ports shut down; no VTP |
+| 5 | Switching and trunking | Ahmed (M2) | 1:45 | Access-port table; trunk allowed lists; why `SW2` uplink is pruned to 10,20,99 and `SW3` to 30,40,99; why `SW1` uses `Fa0/24` at 100 Mbps for the `SW3` trunk (2960-24TT has only `G0/1`–`G0/2`); unused ports shut down; no VTP |
 | 6 | Router-on-a-Stick and inter-VLAN routing | Omar (M3) | 1:45 | `G0/0` with four 802.1Q subinterfaces; gateway IPs; no IP on physical interface; how a tagged frame is routed and retagged |
 | 7 | DHCP and ACL policy | Abdallah (M4) | 1:45 | Four pools; `.1`–`.9` excluded; 7-day lease; policy matrix; ACLs inbound on subinterfaces; DHCP/gateway permits; why return traffic must be permitted |
 | 8 | Testing approach and results | Mohamed (M5) | 1:30 | Test scope T01–T12; 4/4 intra-VLAN pass, 10/10 authorized inter-VLAN pass, 4/4 blocked tests fail as required; ACL counters; T12 reopen test; link to evidence |
@@ -52,7 +52,8 @@ Target length: **12–15 minutes** plus questions. Adjust to your instructor's t
 ### Slide 5 — Switching and trunking
 
 - Access ports: `SW2 Fa0/1-2` → VLAN 10, `SW2 Fa0/3-4` → VLAN 20, `SW3 Fa0/1-2` → VLAN 30, `SW3 Fa0/3-4` → VLAN 40.
-- Trunks: router link allows 10,20,30,40,99; `SW2` uplink allows 10,20,99; `SW3` uplink allows 30,40,99. All native VLAN 99.
+- Trunks: router link on `SW1 G0/1` allows 10,20,30,40,99; `SW2` uplink (`SW1 G0/2`) allows 10,20,99; `SW3` uplink (`SW1 Fa0/24`) allows 30,40,99. All native VLAN 99.
+- Port layout: the 2960-24TT has only two Gigabit ports (`G0/1` and `G0/2`); they connect to `R1` and `SW2`, so the `SW3` trunk uses `Fa0/24` at 100 Mbps.
 - Unused ports: VLAN 999 + `shutdown`.
 - Mention that `SW1 G0/1` only trunks once `R1 G0/0` is up.
 
@@ -85,7 +86,7 @@ Target length: **12–15 minutes** plus questions. Adjust to your instructor's t
 
 ### Slide 10 — Limitations, lessons, conclusion
 
-- Limitations: single router/core switch are single points of failure; no redundancy; no servers/DNS; stateless ACLs; lab-only credentials; Packet Tracer is a simulation.
+- Limitations: single router/core switch are single points of failure; `SW3` uplink is limited to 100 Mbps because `SW1` has only two Gigabit ports; no redundancy; no servers/DNS; stateless ACLs; lab-only credentials; Packet Tracer is a simulation.
 - Lessons: design before configuring; verify layer by layer; test both allowed and blocked paths; capture evidence; keep one source of truth in Git.
 - Future work: port security, DHCP snooping, SSH, management VLAN, redundant links/HSRP, shared server VLAN.
 - Close with one sentence: the hospital network separates all four departments, provides automatic addressing, and enforces the communication policy.
@@ -147,6 +148,7 @@ Prepare short, confident answers and be ready to point to the relevant command o
 | Why exclude `.1`–`.9`? | `.1` is the gateway and `.2`–`.9` are reserved for future static devices such as printers or servers; excluding them prevents address conflicts. |
 | Why only 2 PCs per department? | It is enough to demonstrate intra-VLAN and inter-VLAN behavior with a manageable topology; more PCs would use the same VLAN/subnet configuration. |
 | Why 2960 switches and a 2911 router? | They are standard Packet Tracer models that support the required 802.1Q trunking, subinterfaces, DHCP, and extended ACLs for this lab. |
+| Why does the `SW3` trunk use `Fa0/24`? | The 2960-24TT has only two Gigabit ports, `G0/1` and `G0/2`, which connect to `R1` and `SW2`. `Fa0/24` still supports 802.1Q trunking at 100 Mbps, which is sufficient for the lab. |
 | What happens to a frame in the same VLAN, such as Lab-PC1 to Lab-PC2? | `SW3-ACCESS` switches it directly between access ports in VLAN 30; it never reaches the router ACLs. |
 | What is a single point of failure in this design? | `R1-HOSPITAL` is the only router and `SW1-CORE` is the only core switch; if either fails, inter-VLAN or cross-switch communication is affected. Redundancy is future work. |
 | How do you know the ACL actually dropped packets and not something else? | The deny counters in `show access-lists` increased after the blocked pings, and the allowed paths still worked at the same time. |

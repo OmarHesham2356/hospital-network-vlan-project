@@ -82,11 +82,11 @@ Expected trunk verification table:
 | --- | --- | --- | --- | --- | --- |
 | `SW1-CORE` | `G0/1` | trunking | 99 | `10,20,30,40,99` | `802.1q` |
 | `SW1-CORE` | `G0/2` | trunking | 99 | `10,20,99` | `802.1q` |
-| `SW1-CORE` | `G0/3` | trunking | 99 | `30,40,99` | `802.1q` |
+| `SW1-CORE` | `Fa0/24` | trunking | 99 | `30,40,99` | `802.1q` |
 | `SW2-ACCESS` | `G0/1` | trunking | 99 | `10,20,99` | `802.1q` |
 | `SW3-ACCESS` | `G0/1` | trunking | 99 | `30,40,99` | `802.1q` |
 
-Note: `show interfaces trunk` output in Packet Tracer may list the allowed VLANs as a range/list depending on IOS formatting. Confirm the allowed set equals the table, and confirm the native VLAN is 99 on every trunk.
+Note: `show interfaces trunk` output in Packet Tracer may list the allowed VLANs as a range/list depending on IOS formatting. Confirm the allowed set equals the table, and confirm the native VLAN is 99 on every trunk. `SW1-CORE Fa0/24` is a FastEthernet trunk at 100 Mbps because the 2960-24TT has only two Gigabit ports (`G0/1` and `G0/2`).
 
 ### T04 — Unused-port and blackhole VLAN checks
 
@@ -94,7 +94,7 @@ Note: `show interfaces trunk` output in Packet Tracer may list the allowed VLANs
 | --- | --- |
 | Objective | Verify unused ports are shutdown and isolated in VLAN 999 |
 | Commands | `show interfaces status`, `show running-config` on each switch |
-| Expected | `SW1`: `Fa0/1`–`Fa0/24` and `G0/4` disabled, access VLAN 999. `SW2`: `Fa0/5`–`Fa0/24` and `G0/2` disabled, access VLAN 999. `SW3`: same as `SW2`. No unused port is in VLAN 1 or VLAN 10–40. |
+| Expected | `SW1`: `Fa0/1`–`Fa0/23` disabled, access VLAN 999; `G0/1`, `G0/2`, and `Fa0/24` are trunks. `SW2`: `Fa0/5`–`Fa0/24` and `G0/2` disabled, access VLAN 999. `SW3`: same as `SW2`. No unused port is in VLAN 1 or VLAN 10–40. |
 | Evidence | `sw1-show-interfaces-status.png`, `sw2-show-interfaces-status.png`, `sw3-show-interfaces-status.png` |
 
 ### T05 — Router-on-a-Stick subinterfaces and routes

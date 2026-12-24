@@ -35,7 +35,7 @@ flowchart TB
 
     R1 ---|"G0/0 - G0/1 | 802.1Q trunk: VLANs 10,20,30,40,99"| SW1
     SW1 ---|"G0/2 - G0/1 | trunk: VLANs 10,20,99"| SW2
-    SW1 ---|"G0/3 - G0/1 | trunk: VLANs 30,40,99"| SW3
+    SW1 ---|"Fa0/24 - G0/1 | trunk: VLANs 30,40,99 (100 Mbps)"| SW3
     SW2 ---|"Fa0/1 | VLAN 10"| A1
     SW2 ---|"Fa0/2 | VLAN 10"| A2
     SW2 ---|"Fa0/3 | VLAN 20"| RCP1
@@ -45,6 +45,8 @@ flowchart TB
     SW3 ---|"Fa0/3 | VLAN 40"| P1
     SW3 ---|"Fa0/4 | VLAN 40"| P2
 ```
+
+`SW1-CORE` uses both Gigabit ports: `G0/1` to `R1` and `G0/2` to `SW2`. Because the 2960-24TT has only two Gigabit ports, the trunk to `SW3` uses `Fa0/24` at 100 Mbps.
 
 ## VLAN and IP addressing plan
 

@@ -46,7 +46,7 @@ Read each PC's settings from **Desktop → IP Configuration** or `ipconfig`. Eac
 | --- | --- | --- | --- | --- | --- |
 | `SW1-CORE` | `G0/1` | | | | ☐ PASS ☐ FAIL |
 | `SW1-CORE` | `G0/2` | | | | ☐ PASS ☐ FAIL |
-| `SW1-CORE` | `G0/3` | | | | ☐ PASS ☐ FAIL |
+| `SW1-CORE` | `Fa0/24` | | | | ☐ PASS ☐ FAIL |
 | `SW2-ACCESS` | `G0/1` | | | | ☐ PASS ☐ FAIL |
 | `SW3-ACCESS` | `G0/1` | | | | ☐ PASS ☐ FAIL |
 

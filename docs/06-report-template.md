@@ -105,7 +105,7 @@ The project objectives are to:
 | Device | Model | Role | Interfaces used |
 | --- | --- | --- | --- |
 | `R1-HOSPITAL` | Cisco 2911 | Router-on-a-Stick, DHCP server, ACLs | `G0/0`, `G0/0.10`–`G0/0.40` |
-| `SW1-CORE` | Cisco 2960-24TT | Core/distribution switch | `G0/1`–`G0/3` |
+| `SW1-CORE` | Cisco 2960-24TT | Core/distribution switch | `G0/1`, `G0/2`, `Fa0/24` |
 | `SW2-ACCESS` | Cisco 2960-24TT | Administration and Reception access switch | `G0/1`, `Fa0/1`–`Fa0/4` |
 | `SW3-ACCESS` | Cisco 2960-24TT | Laboratory and Patient Services access switch | `G0/1`, `Fa0/1`–`Fa0/4` |
 | Eight PCs | PC-PT | Department end devices | `Fa0` each |
@@ -129,13 +129,13 @@ The project objectives are to:
 | --- | --- | --- | --- | --- |
 | `R1-HOSPITAL` | `G0/0` → `SW1-CORE G0/1` | 802.1Q trunk | Subinterfaces for VLAN 10, 20, 30, 40 | `SW1-CORE` |
 | `SW1-CORE` | `G0/2` ↔ `SW2-ACCESS G0/1` | Trunk | Allowed `10,20,99`, native `99` | `SW2-ACCESS` |
-| `SW1-CORE` | `G0/3` ↔ `SW3-ACCESS G0/1` | Trunk | Allowed `30,40,99`, native `99` | `SW3-ACCESS` |
+| `SW1-CORE` | `Fa0/24` ↔ `SW3-ACCESS G0/1` | Trunk | Allowed `30,40,99`, native `99` | `SW3-ACCESS` |
 | `SW2-ACCESS` | `Fa0/1`–`Fa0/2` | Access | VLAN 10 | `Admin-PC1`, `Admin-PC2` |
 | `SW2-ACCESS` | `Fa0/3`–`Fa0/4` | Access | VLAN 20 | `Reception-PC1`, `Reception-PC2` |
 | `SW3-ACCESS` | `Fa0/1`–`Fa0/2` | Access | VLAN 30 | `Lab-PC1`, `Lab-PC2` |
 | `SW3-ACCESS` | `Fa0/3`–`Fa0/4` | Access | VLAN 40 | `Patient-PC1`, `Patient-PC2` |
 
-[Explain trunk pruning: the `SW2` uplink carries only VLANs 10 and 20 plus native 99; the `SW3` uplink carries only VLANs 30 and 40 plus native 99; the router trunk carries all four department VLANs plus 99. Explain why unused ports are in VLAN 999 and shut down.]
+[Explain trunk pruning: the `SW2` uplink carries only VLANs 10 and 20 plus native 99; the `SW3` uplink carries only VLANs 30 and 40 plus native 99; the router trunk carries all four department VLANs plus 99. Explain why unused ports are in VLAN 999 and shut down. Also explain that the 2960-24TT has only two Gigabit ports (`G0/1` and `G0/2`), so the `SW3` trunk uses `SW1 Fa0/24` at 100 Mbps.]
 
 ### 3.6 Routing and DHCP design
 
@@ -164,7 +164,7 @@ The project objectives are to:
 
 ### 4.2 Switch configuration
 
-[Summarize the switch configuration: VLAN creation, access ports, trunks, native VLAN 99, unused ports. Include only key configuration excerpts, not the entire file. Explain how `SW1 G0/1` came up only after `R1 G0/0` was enabled with `no shutdown`. Include a screenshot of `show vlan brief` and `show interfaces trunk` from the final network for at least the core switch and one access switch.]
+[Summarize the switch configuration: VLAN creation, access ports, trunks, native VLAN 99, unused ports. Include only key configuration excerpts, not the entire file. Explain how `SW1 G0/1` came up only after `R1 G0/0` was enabled with `no shutdown`, and why the `SW3` trunk uses `SW1 Fa0/24` at 100 Mbps. Include a screenshot of `show vlan brief` and `show interfaces trunk` from the final network for at least the core switch and one access switch.]
 
 ### 4.3 Router-on-a-Stick
 
@@ -184,7 +184,7 @@ The project objectives are to:
 
 ### 4.7 Problems encountered and solutions
 
-[Describe real issues the team faced and how they were resolved. If everything worked on the first attempt, describe the verification steps and any configuration details that needed extra attention. Examples of honest technical issues to discuss: remembering to bring up `R1 G0/0` before checking the router-facing trunk; ensuring return traffic is permitted by the destination ACL; keeping trunk allowed VLAN lists and access VLANs consistent; waiting for spanning-tree convergence or ARP before recording ping results.]
+[Describe real issues the team faced and how they were resolved. If everything worked on the first attempt, describe the verification steps and any configuration details that needed extra attention. Examples of honest technical issues to discuss: checking the 2960-24TT port count and moving the `SW3` trunk to `SW1 Fa0/24` (2960-24TT has only `G0/1` and `G0/2`); bringing up `R1 G0/0` before checking the router-facing trunk; ensuring return traffic is permitted by the destination ACL; keeping trunk allowed VLAN lists and access VLANs consistent; waiting for spanning-tree convergence or ARP before recording ping results.]
 
 | Problem | Cause | Fix | Verification after fix |
 | --- | --- | --- | --- |
@@ -282,7 +282,7 @@ The project objectives are to:
 
 ### 6.2 Limitations
 
-[Discuss the limits of the design and the test environment. For example: single router and core switch are single points of failure; one-way ACL mistakes can break return traffic because ACLs are stateless; Packet Tracer simplifies some real IOS behavior; no production hardening; no server or external network; only eight PCs; no redundancy.]
+[Discuss the limits of the design and the test environment. For example: single router and core switch are single points of failure; the `SW3` uplink is limited to 100 Mbps because `SW1` has only two Gigabit ports; one-way ACL mistakes can break return traffic because ACLs are stateless; Packet Tracer simplifies some real IOS behavior; no production hardening; no server or external network; only eight PCs; no redundancy.]
 
 ### 6.3 Lessons learned
 

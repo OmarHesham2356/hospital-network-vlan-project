@@ -91,7 +91,7 @@ Expected trunk state at this checkpoint (before `R1` is configured):
 | Device | Port | Native VLAN | Allowed VLANs | State at this checkpoint |
 | --- | --- | --- | --- | --- |
 | `SW1-CORE` | `G0/2` | 99 | `10,20,99` | Trunking, up |
-| `SW1-CORE` | `G0/3` | 99 | `30,40,99` | Trunking, up |
+| `SW1-CORE` | `Fa0/24` | 99 | `30,40,99` | Trunking, up (100 Mbps) |
 | `SW2-ACCESS` | `G0/1` | 99 | `10,20,99` | Trunking, up |
 | `SW3-ACCESS` | `G0/1` | 99 | `30,40,99` | Trunking, up |
 | `SW1-CORE` | `G0/1` | 99 | `10,20,30,40,99` | Configured, but not yet trunking because `R1` is still down |
@@ -100,7 +100,9 @@ Expected access-port state:
 
 - `SW2`: `Fa0/1`–`Fa0/2` in VLAN 10 connected; `Fa0/3`–`Fa0/4` in VLAN 20 connected; `Fa0/5`–`Fa0/24` disabled and in VLAN 999; `G0/2` disabled and in VLAN 999.
 - `SW3`: `Fa0/1`–`Fa0/2` in VLAN 30 connected; `Fa0/3`–`Fa0/4` in VLAN 40 connected; `Fa0/5`–`Fa0/24` disabled and in VLAN 999; `G0/2` disabled and in VLAN 999.
-- `SW1`: `Fa0/1`–`Fa0/24` and `G0/4` disabled and in VLAN 999; `G0/1`–`G0/3` trunk.
+- `SW1`: `Fa0/1`–`Fa0/23` disabled and in VLAN 999; `G0/1`, `G0/2`, and `Fa0/24` are trunks.
+
+`SW1 Fa0/24` is the trunk to `SW3-ACCESS`; it negotiates at 100 Mbps because the 2960-24TT has only two Gigabit ports (`G0/1` and `G0/2`).
 
 **Do not continue to DHCP tests yet.** `R1` is still unconfigured.
 
@@ -262,7 +264,7 @@ If anything is lost on reopen, a configuration was not saved. Reapply or copy th
 | Symptom | Likely cause | What to check and fix |
 | --- | --- | --- |
 | `SW1 G0/1` is not listed in `show interfaces trunk` before `R1` is configured | Router interfaces are administratively down by default | Apply `no shutdown` on `R1 G0/0`. Re-check after the router configuration is applied. |
-| Switch-to-switch trunk does not come up | Wrong port, cable, or only one end configured as trunk | `show interfaces status`, `show interfaces trunk`, and the `GigabitEthernet0/1` stanza in `show running-config`. Verify the cabling table and that both ends have `switchport mode trunk`. |
+| Switch-to-switch trunk does not come up | Wrong port, cable, or only one end configured as trunk | `show interfaces status`, `show interfaces trunk`, and the relevant uplink stanza (`GigabitEthernet0/1`, `GigabitEthernet0/2`, or `FastEthernet0/24`) in `show running-config`. Verify the cabling table and that both ends have `switchport mode trunk`. |
 | Trunk is up but expects the wrong VLANs or native VLAN | Typo in `allowed vlan` or native VLAN mismatch | Compare `show interfaces trunk` on both ends with the trunk plan. Native VLAN must be `99` on every trunk. |
 | PC gets `169.254.x.x` or no address | Access port in wrong VLAN, VLAN missing from trunk, DHCP problem, or ACL blocking DHCP | Check `show vlan brief` on the access switch, `show interfaces trunk` on both ends, `show ip dhcp binding` and `show ip dhcp pool` on `R1`, and `show access-lists` for DHCP permit matches. Set the PC back to DHCP or toggle Static → DHCP. |
 | PC gets an address from the wrong subnet | Access port assigned to wrong VLAN | `show vlan brief`, and check the port's stanza in `show running-config`; correct `switchport access vlan`. |
@@ -273,7 +275,7 @@ If anything is lost on reopen, a configuration was not saved. Reapply or copy th
 | A blocked ping unexpectedly succeeds | PCs in same VLAN, wrong test addresses, or ACL rule missing | Verify the two PCs are in different VLANs using `ipconfig`. Confirm the specific `deny` rule exists and appears before broader permits in `show access-lists`. |
 | First ping fails, later pings succeed | Normal ARP resolution delay | Retry the ping. Record the steady-state result. |
 | ACL counters do not increase | Traffic is not reaching that subinterface, ACL is applied elsewhere, or test was run from the wrong PC | Verify source PC IP and VLAN, rerun the test, then `show access-lists`. |
-| `% Invalid input detected` while pasting | Wrong CLI mode or unsupported command for the model | Make sure you are in global configuration mode. Re-copy the matching file. Do not add `switchport trunk encapsulation dot1q` on 2960 switches. |
+| `% Invalid input detected` while pasting | Wrong CLI mode or unsupported command for the model | Make sure you are in global configuration mode. Re-copy the matching file. Do not add `switchport trunk encapsulation dot1q` on 2960 switches. The 2960-24TT has only `G0/1`–`G0/2`; the third core trunk is `Fa0/24`, so there is no `G0/3` or `G0/4`. |
 | Can't log back into console | `login local` is active | Use `admin` / `HospitalLabAdmin`. Wait for the `Username:` prompt and type carefully. |
 | `.pkt` won't open on a teammate's PC | Packet Tracer version mismatch | Use the same version across the team, or open/save in the teammate's version. Record the version in the report. |
 | Unused ports are still up or in VLAN 1 | Switch script not fully applied | Compare `show running-config` with the switch `.cfg`; reapply the unused-port section and `write memory`. |

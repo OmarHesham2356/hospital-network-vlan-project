@@ -16,7 +16,7 @@ These are complete, paste-ready IOS CLI scripts for the four network devices in 
 3. `SW3-ACCESS.cfg`
 4. `R1-HOSPITAL.cfg`
 
-The switch configurations are applied first so the VLAN and trunk layer can be checked before routing, DHCP, and ACLs are introduced. The router-facing trunk `SW1 G0/1` only becomes active after `R1 G0/0` is enabled with `no shutdown`; the switch-to-switch trunks (`SW1 G0/2`, `SW1 G0/3`, `SW2 G0/1`, `SW3 G0/1`) should come up during this first stage. The router file contains all three router responsibilities (subinterfaces, DHCP, ACLs) and is applied as one script.
+The switch configurations are applied first so the VLAN and trunk layer can be checked before routing, DHCP, and ACLs are introduced. The router-facing trunk `SW1 G0/1` only becomes active after `R1 G0/0` is enabled with `no shutdown`; the switch-to-switch trunks (`SW1 G0/2`, `SW1 Fa0/24`, `SW2 G0/1`, `SW3 G0/1`) should come up during this first stage. The router file contains all three router responsibilities (subinterfaces, DHCP, ACLs) and is applied as one script.
 
 ## How to paste a configuration
 
@@ -54,7 +54,8 @@ These credentials are public, lab-only values for this Packet Tracer exercise. N
 - 802.1Q trunk ports with native VLAN `99` and explicit allowed VLAN lists:
   - `SW1 G0/1` → `R1 G0/0`: `10,20,30,40,99`
   - `SW1 G0/2` ↔ `SW2 G0/1`: `10,20,99`
-  - `SW1 G0/3` ↔ `SW3 G0/1`: `30,40,99`
+  - `SW1 Fa0/24` ↔ `SW3 G0/1`: `30,40,99` (100 Mbps)
+- The `SW1 ↔ SW3` trunk uses `FastEthernet0/24` because the Cisco 2960-24TT has only two Gigabit ports (`G0/1` and `G0/2`). `Fa0/24` supports 802.1Q trunking and is ample for this lab; `SW1 Fa0/1`–`Fa0/23` remain unused access ports.
 - Correct access-port VLAN assignments for the eight PCs.
 - Unused ports placed in VLAN `999` and administratively shut down.
 
