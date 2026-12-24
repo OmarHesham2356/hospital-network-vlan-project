@@ -170,11 +170,11 @@ T12 result: ☐ PASS ☐ FAIL — notes: _______________________________________
 
 | Role | Name | Signature / initials | Date |
 | --- | --- | --- | --- |
-| Member 1 — Design & Integration | | | |
-| Member 2 — VLAN & Switching | | | |
-| Member 3 — Routing | | | |
-| Member 4 — DHCP & Security | | | |
-| Member 5 — Testing & Documentation | | | |
+| M1 — Yahia Hany — Design & Integration | | | |
+| M2 — Ahmed Abdelmaboud — VLAN & Switching | | | |
+| M3 — Omar Hesham — Routing | | | |
+| M4 — Abdallah — DHCP & Security | | | |
+| M5 — Mohamed Mamdouh — Testing & Documentation | | | |
 
 ### Failure log
 

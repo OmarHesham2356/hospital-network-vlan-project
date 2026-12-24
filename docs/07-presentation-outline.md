@@ -2,20 +2,22 @@
 
 Target length: **12–15 minutes** plus questions. Adjust to your instructor's time limit. Every member speaks and demonstrates at least one technical part.
 
+**Team:** M1 Yahia Hany (Project Leader / Design & Integration), M2 Ahmed Abdelmaboud (VLAN & Switching), M3 Omar Hesham (Router & Inter-VLAN Routing), M4 Abdallah (DHCP & ACLs), M5 Mohamed Mamdouh (Testing & Documentation).
+
 ## 1. Slide and speaker plan
 
 | # | Slide / section | Speaker | Time | Key content |
 | --- | --- | --- | --- | --- |
-| 1 | Title and team | Member 1 | 0:30 | Project title, course, team names and roles |
-| 2 | Problem and objectives | Member 1 | 1:15 | Flat hospital network problems; why VLANs; main objective; project scope (1 router, 3 switches, 8 PCs, 4 VLANs) |
-| 3 | Topology | Member 1 | 1:15 | Topology diagram: `R1` on a trunk to `SW1-CORE`, `SW2-ACCESS` for Admin/Reception, `SW3-ACCESS` for Lab/Patient; no PC on core |
-| 4 | VLAN and IP addressing plan | Member 2 | 1:30 | VLAN table (10/20/30/40), subnets, gateways, support VLANs 99 and 999; native VLAN 99, blackhole 999 |
-| 5 | Switching and trunking | Member 2 | 1:45 | Access-port table; trunk allowed lists; why `SW2` uplink is pruned to 10,20,99 and `SW3` to 30,40,99; unused ports shut down; no VTP |
-| 6 | Router-on-a-Stick and inter-VLAN routing | Member 3 | 1:45 | `G0/0` with four 802.1Q subinterfaces; gateway IPs; no IP on physical interface; how a tagged frame is routed and retagged |
-| 7 | DHCP and ACL policy | Member 4 | 1:45 | Four pools; `.1`–`.9` excluded; 7-day lease; policy matrix; ACLs inbound on subinterfaces; DHCP/gateway permits; why return traffic must be permitted |
-| 8 | Testing approach and results | Member 5 | 1:30 | Test scope T01–T12; 4/4 intra-VLAN pass, 10/10 authorized inter-VLAN pass, 4/4 blocked tests fail as required; ACL counters; T12 reopen test; link to evidence |
-| 9 | Live demonstration | All (Member 5 leads) | 3:00 | See demo script below; each owner demonstrates their part |
-| 10 | Limitations, lessons learned, conclusion | Member 1 + one sentence from each member | 1:00 | Single points of failure, stateless ACLs, Packet Tracer limits; what the team learned; future improvements |
+| 1 | Title and team | Yahia (M1) | 0:30 | Project title, course, team names and roles |
+| 2 | Problem and objectives | Yahia (M1) | 1:15 | Flat hospital network problems; why VLANs; main objective; project scope (1 router, 3 switches, 8 PCs, 4 VLANs) |
+| 3 | Topology | Yahia (M1) | 1:15 | Topology diagram: `R1` on a trunk to `SW1-CORE`, `SW2-ACCESS` for Admin/Reception, `SW3-ACCESS` for Lab/Patient; no PC on core |
+| 4 | VLAN and IP addressing plan | Ahmed (M2) | 1:30 | VLAN table (10/20/30/40), subnets, gateways, support VLANs 99 and 999; native VLAN 99, blackhole 999 |
+| 5 | Switching and trunking | Ahmed (M2) | 1:45 | Access-port table; trunk allowed lists; why `SW2` uplink is pruned to 10,20,99 and `SW3` to 30,40,99; unused ports shut down; no VTP |
+| 6 | Router-on-a-Stick and inter-VLAN routing | Omar (M3) | 1:45 | `G0/0` with four 802.1Q subinterfaces; gateway IPs; no IP on physical interface; how a tagged frame is routed and retagged |
+| 7 | DHCP and ACL policy | Abdallah (M4) | 1:45 | Four pools; `.1`–`.9` excluded; 7-day lease; policy matrix; ACLs inbound on subinterfaces; DHCP/gateway permits; why return traffic must be permitted |
+| 8 | Testing approach and results | Mohamed (M5) | 1:30 | Test scope T01–T12; 4/4 intra-VLAN pass, 10/10 authorized inter-VLAN pass, 4/4 blocked tests fail as required; ACL counters; T12 reopen test; link to evidence |
+| 9 | Live demonstration | All (Mohamed/M5 leads) | 3:00 | See demo script below; each owner demonstrates their part |
+| 10 | Limitations, lessons learned, conclusion | Yahia (M1) + one sentence from each member | 1:00 | Single points of failure, stateless ACLs, Packet Tracer limits; what the team learned; future improvements |
 | 11 | Questions | All | remaining | See Q&A preparation below |
 
 **Total:** about 15 minutes including the demo, excluding questions.
@@ -106,14 +108,14 @@ Practice this exact sequence at least twice. Divide the speaking so each owner d
 
 | Step | Owner | Action | Expected result | Time |
 | --- | --- | --- | --- | --- |
-| 1 | Member 1 | Show topology and state the four VLANs/trunks | All links green; names visible | 0:20 |
-| 2 | Member 2 | On `SW1-CORE`, run `show vlan brief` and `show interfaces trunk`; optionally on `SW2-ACCESS`, run `show vlan brief` | Six VLANs present; five trunk endpoints (across switches) with correct native 99 and allowed lists | 0:40 |
-| 3 | Member 3 | On `R1-HOSPITAL`, run `show ip interface brief` and `show ip route connected` | `G0/0` up with no IP; four subinterfaces up/up with correct IPs; four connected routes | 0:30 |
-| 4 | Member 4 | On `R1-HOSPITAL`, run `show ip dhcp binding` and `show access-lists` | Eight leases, two per subnet; four ACLs listed; record baseline deny counters | 0:30 |
-| 5 | Member 5 / Member 3 | On `Admin-PC1`, run `ipconfig`, then `ping <Patient-PC1 IP>`; optionally ping `Reception-PC1` | PC has 192.168.10.x lease; ping succeeds (authorized path) | 0:25 |
-| 6 | Member 4 / Member 5 | On `Reception-PC1`, run `ipconfig`, then `ping <Lab-PC1 IP>`; also from `Lab-PC1`, ping `<Reception-PC1 IP>` if time | Both pings fail; no replies from destination | 0:25 |
-| 7 | Member 4 | Back on `R1-HOSPITAL`, run `show access-lists` again | Deny counters for the Reception/Lab rules have increased since step 4 | 0:15 |
-| 8 | Member 5 | Show the reopened `.pkt` test result from T12 (`screenshots/final/`) or state that the tests passed after reopening | Evidence that the final file is self-contained | 0:15 |
+| 1 | Yahia (M1) | Show topology and state the four VLANs/trunks | All links green; names visible | 0:20 |
+| 2 | Ahmed (M2) | On `SW1-CORE`, run `show vlan brief` and `show interfaces trunk`; optionally on `SW2-ACCESS`, run `show vlan brief` | Six VLANs present; five trunk endpoints (across switches) with correct native 99 and allowed lists | 0:40 |
+| 3 | Omar (M3) | On `R1-HOSPITAL`, run `show ip interface brief` and `show ip route connected` | `G0/0` up with no IP; four subinterfaces up/up with correct IPs; four connected routes | 0:30 |
+| 4 | Abdallah (M4) | On `R1-HOSPITAL`, run `show ip dhcp binding` and `show access-lists` | Eight leases, two per subnet; four ACLs listed; record baseline deny counters | 0:30 |
+| 5 | Mohamed (M5) / Omar (M3) | On `Admin-PC1`, run `ipconfig`, then `ping <Patient-PC1 IP>`; optionally ping `Reception-PC1` | PC has 192.168.10.x lease; ping succeeds (authorized path) | 0:25 |
+| 6 | Abdallah (M4) / Mohamed (M5) | On `Reception-PC1`, run `ipconfig`, then `ping <Lab-PC1 IP>`; also from `Lab-PC1`, ping `<Reception-PC1 IP>` if time | Both pings fail; no replies from destination | 0:25 |
+| 7 | Abdallah (M4) | Back on `R1-HOSPITAL`, run `show access-lists` again | Deny counters for the Reception/Lab rules have increased since step 4 | 0:15 |
+| 8 | Mohamed (M5) | Show the reopened `.pkt` test result from T12 (`screenshots/final/`) or state that the tests passed after reopening | Evidence that the final file is self-contained | 0:15 |
 
 If time is short, demo steps 2, 4, 5, 6, and 7 are the minimum set. Do not skip the blocked ping and counter check.
 

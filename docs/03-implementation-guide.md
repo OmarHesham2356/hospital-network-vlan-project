@@ -17,7 +17,7 @@ Create a branch for integration work, for example:
 git switch -c integration/network-build
 ```
 
-If multiple members are working at once, each member should use a separate branch and open a pull request. Member 1 owns merges into `main`. Always `git pull` before starting a new work session.
+If multiple members are working at once, each member should use a separate branch and open a pull request. Yahia Hany (M1) owns merges into `main`. Always `git pull` before starting a new work session.
 
 ## 2. Build the physical topology in Packet Tracer
 
@@ -280,13 +280,13 @@ If anything is lost on reopen, a configuration was not saved. Reapply or copy th
 
 ## 8. Integration and completion checklist
 
-Use this as the team's gate review. Member 1 signs off after each gate.
+Use this as the team's gate review. Yahia Hany (M1) signs off after each gate.
 
 ### Gate 0 — Repository and roles
 
 - [ ] Every member has cloned the repository.
 - [ ] Every member knows their role and has read `docs/02-network-design.md`.
-- [ ] One person (Member 1) owns merges to `main`.
+- [ ] One person (Yahia Hany, M1) owns merges to `main`.
 
 ### Gate 1 — Physical and Layer 2
 
@@ -331,7 +331,7 @@ The ACLs are loaded together with the router configuration, so do not be surpris
 
 ## 9. Optional hardening and extensions
 
-These are **not required** for the 14-item checklist. Add them only after the baseline works, and only with Member 1's approval and a design update.
+These are **not required** for the 14-item checklist. Add them only after the baseline works, and only with Yahia Hany's (M1) approval and a design update.
 
 - Access-port `spanning-tree portfast` and `spanning-tree bpduguard enable` on PC ports.
 - Port security on access ports (for example, sticky MAC with a maximum of one MAC address).

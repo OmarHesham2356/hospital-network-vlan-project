@@ -4,7 +4,7 @@ This folder is where the team's working Packet Tracer file belongs.
 
 **Target file name:** `Hospital-Network-VLAN.pkt`
 
-> A valid `.pkt` is a binary file created and saved by Cisco Packet Tracer itself. It is not included yet. Member 1 (or whoever builds the topology) should create it from the steps below, configure it using [`configs/`](../configs/README.md), test it, and commit it to this folder.
+> A valid `.pkt` is a binary file created and saved by Cisco Packet Tracer itself. It is not included yet. Yahia Hany (M1, Project Leader) should create it from the steps below, configure it using [`configs/`](../configs/README.md), test it, and commit it to this folder with the team.
 
 ## Device inventory
 

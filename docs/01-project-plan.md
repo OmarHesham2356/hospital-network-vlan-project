@@ -142,7 +142,17 @@ This is called **Router-on-a-Stick**. The router uses one physical connection to
 
 Each member owns one technical area and contributes directly to the working project. Everyone should also understand the whole design because any member may be asked to explain or troubleshoot any part during the presentation.
 
-### Member 1 — Project Leader: Network Design and Integration
+### Team roster
+
+| Member | Name | Role |
+| --- | --- | --- |
+| M1 | **Yahia Hany** | Project Leader — Network Design and Integration |
+| M2 | **Ahmed Abdelmaboud** | VLAN and Switch Configuration |
+| M3 | **Omar Hesham** | Router and Inter-VLAN Routing |
+| M4 | **Abdallah** | DHCP and Network Access Control |
+| M5 | **Mohamed Mamdouh** | End Devices, Testing and Documentation |
+
+### M1 — Yahia Hany: Project Leader (Network Design and Integration)
 
 **Responsibility:** Network design, physical topology, and integration.
 
@@ -166,9 +176,9 @@ Each member owns one technical area and contributes directly to the working proj
 **Where to work in this repository:**
 
 - [`02-network-design.md`](02-network-design.md), [`packet-tracer/README.md`](../packet-tracer/README.md), [`06-report-template.md`](06-report-template.md)
-- Review and merge changes from Members 2–5; keep `.pkt`, configs, and docs aligned.
+- Review and merge changes from Ahmed, Omar, Abdallah, and Mohamed; keep `.pkt`, configs, and docs aligned.
 
-### Member 2 — VLAN and Switch Configuration
+### M2 — Ahmed Abdelmaboud: VLAN and Switch Configuration
 
 **Responsibility:** Configure the hospital switches.
 
@@ -204,7 +214,7 @@ Each member owns one technical area and contributes directly to the working proj
 - [`configs/SW1-CORE.cfg`](../configs/SW1-CORE.cfg), [`configs/SW2-ACCESS.cfg`](../configs/SW2-ACCESS.cfg), [`configs/SW3-ACCESS.cfg`](../configs/SW3-ACCESS.cfg)
 - Tests `T02`–`T04` in [`04-test-plan.md`](04-test-plan.md)
 
-### Member 3 — Router and Inter-VLAN Routing
+### M3 — Omar Hesham: Router and Inter-VLAN Routing
 
 **Responsibility:** Make communication between VLANs possible.
 
@@ -239,7 +249,7 @@ Each member owns one technical area and contributes directly to the working proj
 - Router subinterface sections of [`configs/R1-HOSPITAL.cfg`](../configs/R1-HOSPITAL.cfg)
 - Tests `T05`, `T08`, and `T09` in [`04-test-plan.md`](04-test-plan.md)
 
-### Member 4 — DHCP and Network Access Control
+### M4 — Abdallah: DHCP and Network Access Control
 
 **Responsibility:** Automate addressing and control communication.
 
@@ -276,7 +286,7 @@ Each member owns one technical area and contributes directly to the working proj
 - DHCP and ACL sections of [`configs/R1-HOSPITAL.cfg`](../configs/R1-HOSPITAL.cfg)
 - Tests `T06` (DHCP), `T10` (blocked pings), and `T11` (ACL placement and counters) in [`04-test-plan.md`](04-test-plan.md)
 
-### Member 5 — End Devices, Testing and Documentation
+### M5 — Mohamed Mamdouh: End Devices, Testing and Documentation
 
 **Responsibility:** Prepare the end devices and prove that the network works.
 
@@ -315,18 +325,18 @@ Each member owns one technical area and contributes directly to the working proj
 
 The work follows this sequence. Do not let everyone independently build a different Packet Tracer network.
 
-1. **Member 1 — Design:** Finalize topology, IP addressing, VLAN IDs, and switch port assignments. *(Completed in this repository; Member 1 builds the `.pkt` from it.)*
-2. **Member 2 — Switching:** Configure VLANs and trunk connections according to the agreed design.
-3. **Member 3 — Routing:** Configure Router-on-a-Stick and test the four gateways.
-4. **Member 4 — DHCP and ACLs:** Configure automatic IP addressing and departmental access policies.
-5. **Member 5 — Testing:** Connect the end devices, test the complete network, and document the results.
-6. **Member 1 + Everyone — Integration:** Combine the work, troubleshoot issues, and prepare the final presentation.
+1. **Yahia Hany (M1) — Design:** Finalize topology, IP addressing, VLAN IDs, and switch port assignments. *(Completed in this repository; Yahia builds the `.pkt` from it.)*
+2. **Ahmed Abdelmaboud (M2) — Switching:** Configure VLANs and trunk connections according to the agreed design.
+3. **Omar Hesham (M3) — Routing:** Configure Router-on-a-Stick and test the four gateways.
+4. **Abdallah (M4) — DHCP and ACLs:** Configure automatic IP addressing and departmental access policies.
+5. **Mohamed Mamdouh (M5) — Testing:** Connect the end devices, test the complete network, and document the results.
+6. **Yahia Hany (M1) + Everyone — Integration:** Combine the work, troubleshoot issues, and prepare the final presentation.
 
 ### Integration rules
 
 - One topology, one addressing plan, one port map.
 - Share changes through Git commits or pull requests rather than separate `.pkt` files with different names.
-- Never force-push or overwrite a teammate's work. Rebase or merge carefully and tell Member 1 before changing the main `.pkt`.
+- Never force-push or overwrite a teammate's work. Rebase or merge carefully and tell Yahia Hany (M1) before changing the main `.pkt`.
 - Any change to VLANs, IP addresses, ports, or ACLs must be reflected in [`02-network-design.md`](02-network-design.md), the `.cfg` files, and the test plan.
 - Save the `.pkt` after every successful integration checkpoint so progress is not lost.
 - Screenshots and test results must come from the **final** topology, not from an earlier draft.
@@ -335,16 +345,16 @@ The work follows this sequence. Do not let everyone independently build a differ
 
 | Deliverable | Owner | Location in repository |
 | --- | --- | --- |
-| Topology diagram and addressing plan | Member 1 | `docs/02-network-design.md`, `README.md` |
-| Main `.pkt` file | Member 1 | `packet-tracer/Hospital-Network-VLAN.pkt` |
-| Switch configurations and port table | Member 2 | `configs/SW1-CORE.cfg`, `configs/SW2-ACCESS.cfg`, `configs/SW3-ACCESS.cfg` |
-| VLAN/trunk verification screenshots | Member 2 | `screenshots/switches/` |
-| Router-on-a-Stick configuration | Member 3 | `configs/R1-HOSPITAL.cfg` (router interfaces) |
-| Gateway and inter-VLAN ping evidence | Member 3 | `screenshots/routing/` |
-| DHCP and ACL configuration | Member 4 | `configs/R1-HOSPITAL.cfg` (DHCP + ACL sections) |
-| DHCP lease and ACL verification screenshots | Member 4 | `screenshots/services-security/` |
-| PC setup, connectivity tests, ACL tests | Member 5 | `tests/test-results-template.md`, `screenshots/testing/` |
-| Final report | Member 5 lead, all review | `docs/06-report-template.md` (copy or export to final report) |
+| Topology diagram and addressing plan | Yahia Hany (M1) | `docs/02-network-design.md`, `README.md` |
+| Main `.pkt` file | Yahia Hany (M1) | `packet-tracer/Hospital-Network-VLAN.pkt` |
+| Switch configurations and port table | Ahmed Abdelmaboud (M2) | `configs/SW1-CORE.cfg`, `configs/SW2-ACCESS.cfg`, `configs/SW3-ACCESS.cfg` |
+| VLAN/trunk verification screenshots | Ahmed Abdelmaboud (M2) | `screenshots/switches/` |
+| Router-on-a-Stick configuration | Omar Hesham (M3) | `configs/R1-HOSPITAL.cfg` (router interfaces) |
+| Gateway and inter-VLAN ping evidence | Omar Hesham (M3) | `screenshots/routing/` |
+| DHCP and ACL configuration | Abdallah (M4) | `configs/R1-HOSPITAL.cfg` (DHCP + ACL sections) |
+| DHCP lease and ACL verification screenshots | Abdallah (M4) | `screenshots/services-security/` |
+| PC setup, connectivity tests, ACL tests | Mohamed Mamdouh (M5) | `tests/test-results-template.md`, `screenshots/testing/` |
+| Final report | Mohamed Mamdouh (M5) lead, all review | `docs/06-report-template.md` (copy or export to final report) |
 | Presentation and live demo | All members | `docs/07-presentation-outline.md` |
 
 Create the `screenshots/` subfolders as needed. Use clear filenames such as `sw1-show-vlan-brief.png`, `r1-show-ip-int-brief.png`, `reception-to-lab-ping-fail.png`, and so on.
@@ -372,7 +382,7 @@ The detailed integration gate checklist is in [`03-implementation-guide.md`](03-
 
 ## 7. Message to send to the team
 
-Here is a ready-to-send message. Replace Member 1–5 with everyone's names and add the repository link.
+Here is a ready-to-send kickoff message from Yahia Hany (M1). The team names are already filled in; add the repository link if it is not shown as a clickable link in your chat app.
 
 ---
 
@@ -393,7 +403,7 @@ Each department will have its own subnet, and we will configure inter-VLAN routi
 
 #### Task distribution
 
-**Member 1 – Network Design & Integration**
+**M1 — Yahia Hany – Network Design & Integration**
 
 - Design the complete network topology.
 - Prepare the IP addressing and VLAN table.
@@ -401,7 +411,7 @@ Each department will have its own subnet, and we will configure inter-VLAN routi
 - Create and maintain the main Packet Tracer file.
 - Integrate everyone's configurations.
 
-**Member 2 – VLAN & Switch Configuration**
+**M2 — Ahmed Abdelmaboud – VLAN & Switch Configuration**
 
 - Configure all switches.
 - Create VLANs 10, 20, 30, and 40.
@@ -409,7 +419,7 @@ Each department will have its own subnet, and we will configure inter-VLAN routi
 - Configure trunk connections between switches and the router.
 - Verify VLANs and trunk ports.
 
-**Member 3 – Router & Inter-VLAN Routing**
+**M3 — Omar Hesham – Router & Inter-VLAN Routing**
 
 - Configure the hospital router.
 - Implement Router-on-a-Stick.
@@ -418,7 +428,7 @@ Each department will have its own subnet, and we will configure inter-VLAN routi
 - Assign gateway IP addresses.
 - Test communication between VLANs.
 
-**Member 4 – DHCP & Network Security**
+**M4 — Abdallah – DHCP & Network Security**
 
 - Configure DHCP pools for all four VLANs.
 - Configure excluded IP addresses and default gateways.
@@ -426,7 +436,7 @@ Each department will have its own subnet, and we will configure inter-VLAN routi
 - Define permitted and restricted communication.
 - Test DHCP and ACL configurations.
 
-**Member 5 – End Devices, Testing & Documentation**
+**M5 — Mohamed Mamdouh – End Devices, Testing & Documentation**
 
 - Add and connect hospital PCs.
 - Configure PCs to obtain IP addresses automatically.
@@ -452,7 +462,7 @@ Everyone should understand their assigned part, prepare their configuration, and
 
 We will use one agreed topology and one IP addressing plan. No one should independently change VLAN IDs, subnet addresses, or device connections without coordinating with the team.
 
-The finalized topology, IP addressing plan, switch port table, and configurations are now in the GitHub repository. Read `docs/02-network-design.md` first, then use the matching files for your part.
+The finalized topology, IP addressing plan, switch port table, and configurations are now in the GitHub repository: https://github.com/OmarHesham2356/hospital-network-vlan-project. Read `docs/02-network-design.md` first, then use the matching files for your part.
 
 After completing the individual tasks, we will integrate everything into one Packet Tracer project and test the complete network together.
 
@@ -462,7 +472,7 @@ After completing the individual tasks, we will integrate everything into one Pac
 
 ## 8. Advice before starting
 
-One thing I strongly recommend: **don't start configuring devices until Member 1 finalizes the topology and IP addressing plan.**
+One thing I strongly recommend: **don't start configuring devices until the design lead, Yahia Hany (M1), finalizes the topology and IP addressing plan.**
 
 Otherwise, you might end up with:
 

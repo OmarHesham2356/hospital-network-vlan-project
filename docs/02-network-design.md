@@ -372,7 +372,7 @@ The reverse direction is blocked independently by `ACL_VLAN30_IN` on `R1 G0/0.30
 
 The design table, configurations, port map, and tests must stay in sync. If the team changes a VLAN ID, subnet, port, ACL rule, or device name:
 
-1. Raise it with Member 1 before editing anything.
+1. Raise it with Yahia Hany (M1) before editing anything.
 2. Update this document, the affected `.cfg` files, README tables, and test plan in the same commit or pull request.
 3. Re-run the affected tests and attach fresh evidence.
 4. Never change only the `.pkt` file without updating the repository documentation and configurations.

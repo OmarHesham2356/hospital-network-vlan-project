@@ -106,13 +106,13 @@ Same-VLAN traffic is switched at Layer 2 and does not pass through the router AC
 
 ## Team responsibilities
 
-| Member | Role | Main responsibility | Start with |
-| --- | --- | --- | --- |
-| Member 1 | Project Leader | Network design, topology, IP/VLAN plan, integration, main `.pkt` | Build the topology and integrate all changes |
-| Member 2 | VLAN & Switch Configuration | VLANs, access ports, trunks, Layer 2 verification | `SW1-CORE.cfg`, `SW2-ACCESS.cfg`, `SW3-ACCESS.cfg` |
-| Member 3 | Router & Inter-VLAN Routing | Router-on-a-Stick, 802.1Q subinterfaces, gateways | `R1-HOSPITAL.cfg` (interfaces) |
-| Member 4 | DHCP & Network Security | DHCP pools, excluded addresses, ACL policy and testing | `R1-HOSPITAL.cfg` (DHCP and ACL sections) |
-| Member 5 | End Devices, Testing & Documentation | PCs, DHCP clients, connectivity/ACL tests, screenshots, report | `docs/04-test-plan.md` and `tests/test-results-template.md` |
+| Member | Name | Role | Main responsibility | Start with |
+| --- | --- | --- | --- | --- |
+| M1 | **Yahia Hany** | Project Leader | Network design, topology, IP/VLAN plan, integration, main `.pkt` | Build the topology and integrate all changes |
+| M2 | **Ahmed Abdelmaboud** | VLAN & Switch Configuration | VLANs, access ports, trunks, Layer 2 verification | `SW1-CORE.cfg`, `SW2-ACCESS.cfg`, `SW3-ACCESS.cfg` |
+| M3 | **Omar Hesham** | Router & Inter-VLAN Routing | Router-on-a-Stick, 802.1Q subinterfaces, gateways | `R1-HOSPITAL.cfg` (interfaces) |
+| M4 | **Abdallah** | DHCP & Network Security | DHCP pools, excluded addresses, ACL policy and testing | `R1-HOSPITAL.cfg` (DHCP and ACL sections) |
+| M5 | **Mohamed Mamdouh** | End Devices, Testing & Documentation | PCs, DHCP clients, connectivity/ACL tests, screenshots, report | `docs/04-test-plan.md` and `tests/test-results-template.md` |
 
 See [`docs/05-team-tasks.md`](docs/05-team-tasks.md) for detailed tasks, deliverables, and handoff rules.
 

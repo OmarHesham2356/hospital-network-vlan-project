@@ -5,8 +5,8 @@ This document turns the project plan into day-to-day team actions. Every member 
 ## 1. Ground rules
 
 1. **One design:** [`02-network-design.md`](02-network-design.md) is the single source of truth for device names, ports, VLANs, subnets, DHCP, and ACLs.
-2. **One `.pkt` owner:** Only Member 1 edits and saves the main `packet-tracer/Hospital-Network-VLAN.pkt` on `main`. Packet Tracer files are binary, so Git cannot merge changes from two `.pkt` copies. Other members send configurations, verification outputs, and screenshots; Member 1 integrates and commits the updated `.pkt`.
-3. **Branches and pull requests:** Work on a branch such as `member2-switching`, `member3-routing`, `member4-dhcp-acl`, or `member5-testing-docs`. Open a pull request and ask Member 1 to review and merge.
+2. **One `.pkt` owner:** Only Yahia Hany (M1) edits and saves the main `packet-tracer/Hospital-Network-VLAN.pkt` on `main`. Packet Tracer files are binary, so Git cannot merge changes from two `.pkt` copies. Other members send configurations, verification outputs, and screenshots; Yahia integrates and commits the updated `.pkt`.
+3. **Branches and pull requests:** Work on a branch such as `member2-switching`, `member3-routing`, `member4-dhcp-acl`, or `member5-testing-docs`. Open a pull request and ask Yahia Hany (M1) to review and merge.
 4. **Sync before you work:** `git pull` before starting each session. Never force-push. Do not overwrite another member's changes.
 5. **Document the change:** If something in the design must change, discuss it first, then update the design doc, `.cfg` files, test plan, and `.pkt` together in one pull request.
 6. **Evidence over claims:** A checklist item is complete only when the final `.pkt` proves it and the evidence is committed.
@@ -14,17 +14,17 @@ This document turns the project plan into day-to-day team actions. Every member 
 
 ## 2. Role overview
 
-| Member | Role | Technical ownership | Primary files | Main evidence |
-| --- | --- | --- | --- | --- |
-| Member 1 | Project Leader | Design, topology, integration, final `.pkt` | `docs/02-network-design.md`, `packet-tracer/Hospital-Network-VLAN.pkt` | Final topology screenshots, full test sign-off |
-| Member 2 | VLAN & Switch Engineer | All VLANs, access ports, trunks, unused ports | `configs/SW1-CORE.cfg`, `configs/SW2-ACCESS.cfg`, `configs/SW3-ACCESS.cfg` | `show vlan brief`, `show interfaces trunk`, `show interfaces status` screenshots |
-| Member 3 | Routing Engineer | Router interfaces, 802.1Q subinterfaces, gateways, inter-VLAN paths | Router interface sections of `configs/R1-HOSPITAL.cfg` | `show ip interface brief`, `show ip route connected`, authorized ping evidence |
-| Member 4 | Network Services & Security Engineer | DHCP pools/exclusions and ACL policy | DHCP and ACL sections of `configs/R1-HOSPITAL.cfg` | `show ip dhcp binding`, `show access-lists` before/after, blocked-ping evidence |
-| Member 5 | Test & Documentation Lead | PC setup, test execution, screenshots, report, presentation support | `tests/test-results-template.md`, `docs/06-report-template.md` | Completed test record, screenshots, final report sections |
+| Member | Name | Role | Technical ownership | Primary files | Main evidence |
+| --- | --- | --- | --- | --- | --- |
+| M1 | **Yahia Hany** | Project Leader | Design, topology, integration, final `.pkt` | `docs/02-network-design.md`, `packet-tracer/Hospital-Network-VLAN.pkt` | Final topology screenshots, full test sign-off |
+| M2 | **Ahmed Abdelmaboud** | VLAN & Switch Engineer | All VLANs, access ports, trunks, unused ports | `configs/SW1-CORE.cfg`, `configs/SW2-ACCESS.cfg`, `configs/SW3-ACCESS.cfg` | `show vlan brief`, `show interfaces trunk`, `show interfaces status` screenshots |
+| M3 | **Omar Hesham** | Routing Engineer | Router interfaces, 802.1Q subinterfaces, gateways, inter-VLAN paths | Router interface sections of `configs/R1-HOSPITAL.cfg` | `show ip interface brief`, `show ip route connected`, authorized ping evidence |
+| M4 | **Abdallah** | Network Services & Security Engineer | DHCP pools/exclusions and ACL policy | DHCP and ACL sections of `configs/R1-HOSPITAL.cfg` | `show ip dhcp binding`, `show access-lists` before/after, blocked-ping evidence |
+| M5 | **Mohamed Mamdouh** | Test & Documentation Lead | PC setup, test execution, screenshots, report, presentation support | `tests/test-results-template.md`, `docs/06-report-template.md` | Completed test record, screenshots, final report sections |
 
 ## 3. Member work packages
 
-### Member 1 — Project Leader (Design and Integration)
+### Yahia Hany (M1) — Project Leader (Design and Integration)
 
 **Before the build**
 
@@ -35,9 +35,9 @@ This document turns the project plan into day-to-day team actions. Every member 
 
 **During integration**
 
-- [ ] Apply or review the three switch configs and confirm Layer 2 with Member 2.
-- [ ] Confirm the router subinterfaces and connected routes with Member 3.
-- [ ] Confirm DHCP pools and ACL rules with Member 4.
+- [ ] Apply or review the three switch configs and confirm Layer 2 with Ahmed (M2).
+- [ ] Confirm the router subinterfaces and connected routes with Omar (M3).
+- [ ] Confirm DHCP pools and ACL rules with Abdallah (M4).
 - [ ] Save a `.pkt` checkpoint after each integration gate in `docs/03-implementation-guide.md`.
 - [ ] Resolve merge conflicts in text files; never merge two binary `.pkt` versions blindly.
 - [ ] Ensure the `.pkt`, `.cfg` files, design doc, and test plan match.
@@ -49,19 +49,19 @@ This document turns the project plan into day-to-day team actions. Every member 
 - [ ] Confirm all 14 checklist items have evidence.
 - [ ] Tag or record the final commit hash in the report.
 
-### Member 2 — VLAN and Switch Configuration
+### Ahmed Abdelmaboud (M2) — VLAN and Switch Configuration
 
 **Tasks**
 
 - [ ] Review the VLAN and port plan in `docs/02-network-design.md`.
-- [ ] Apply `configs/SW1-CORE.cfg`, `configs/SW2-ACCESS.cfg`, and `configs/SW3-ACCESS.cfg` (or verify Member 1's application of them).
+- [ ] Apply `configs/SW1-CORE.cfg`, `configs/SW2-ACCESS.cfg`, and `configs/SW3-ACCESS.cfg` (or verify Yahia's application of them).
 - [ ] Confirm every VLAN name and ID matches the design on every switch.
 - [ ] Confirm access ports: `SW2 Fa0/1`–`Fa0/2` VLAN 10, `SW2 Fa0/3`–`Fa0/4` VLAN 20, `SW3 Fa0/1`–`Fa0/2` VLAN 30, `SW3 Fa0/3`–`Fa0/4` VLAN 40.
 - [ ] Confirm trunks: native VLAN 99 and allowed lists as designed. Remember `SW1 G0/1` only becomes a trunk after `R1 G0/0` is enabled.
 - [ ] Confirm unused ports are shut down in VLAN 999.
 - [ ] Run and explain `show vlan brief`, `show interfaces trunk`, `show interfaces status`.
 - [ ] Capture and name screenshots in `screenshots/switches/`.
-- [ ] Tell Member 3 and Member 1 when the Layer 2 gate is ready.
+- [ ] Tell Omar (M3) and Yahia (M1) when the Layer 2 gate is ready.
 
 **Commands to be able to explain**
 
@@ -79,9 +79,9 @@ show interfaces status
 show running-config
 ```
 
-**Handoff to Member 3:** statement that all five trunk endpoints are up with the correct native and allowed VLANs, plus trunk screenshots. Do not hand off while any trunk is down or has the wrong VLAN list.
+**Handoff to Omar (M3):** statement that all five trunk endpoints are up with the correct native and allowed VLANs, plus trunk screenshots. Do not hand off while any trunk is down or has the wrong VLAN list.
 
-### Member 3 — Router and Inter-VLAN Routing
+### Omar Hesham (M3) — Router and Inter-VLAN Routing
 
 **Tasks**
 
@@ -91,7 +91,7 @@ show running-config
   - `G0/0.10`, `.20`, `.30`, `.40`: `encapsulation dot1Q <vlan>`, gateway IP, correct mask.
 - [ ] Confirm `SW1 G0/1` becomes a trunk once `R1 G0/0` is up.
 - [ ] Run `show ip interface brief`, `show ip route connected`, and `show running-config` (inspect the `G0/0` and subinterface sections).
-- [ ] After DHCP is working, run the T08 and T09 tests in `docs/04-test-plan.md` with Member 4 and Member 5.
+- [ ] After DHCP is working, run the T08 and T09 tests in `docs/04-test-plan.md` with Abdallah (M4) and Mohamed (M5).
 - [ ] Capture gateway and allowed inter-VLAN ping evidence in `screenshots/routing/`.
 - [ ] Explain how a packet from Admin to Patient is tagged, routed, and untagged.
 
@@ -112,9 +112,9 @@ show ip route connected
 show running-config
 ```
 
-**Handoff to Member 4:** statement that all four subinterfaces are up/up with correct IPs, all four connected routes exist, and each PC can ping its own gateway once it has a lease.
+**Handoff to Abdallah (M4):** statement that all four subinterfaces are up/up with correct IPs, all four connected routes exist, and each PC can ping its own gateway once it has a lease.
 
-### Member 4 — DHCP and Network Access Control
+### Abdallah (M4) — DHCP and Network Access Control
 
 **Tasks**
 
@@ -146,9 +146,9 @@ show access-lists
 show running-config
 ```
 
-**Handoff to Member 5:** confirmation that all eight PCs have valid leases and ACL counters prove the blocked flows, plus screenshots. Member 5 still performs the official test run and records the results.
+**Handoff to Mohamed (M5):** confirmation that all eight PCs have valid leases and ACL counters prove the blocked flows, plus screenshots. Mohamed still performs the official test run and records the results.
 
-### Member 5 — End Devices, Testing, and Documentation
+### Mohamed Mamdouh (M5) — End Devices, Testing, and Documentation
 
 **Tasks**
 
@@ -171,18 +171,18 @@ ping <another department PC IP>
 tracert <destination IP>
 ```
 
-**Handoff to Member 1:** completed test record, screenshot set, failure log, and report draft. Member 1 reviews against the final `.pkt` and signs off Gate 4.
+**Handoff to Yahia (M1):** completed test record, screenshot set, failure log, and report draft. Yahia reviews against the final `.pkt` and signs off Gate 4.
 
 ## 4. Handoff and acceptance sequence
 
 | Step | From → To | Artifact | Accepted when |
 | --- | --- | --- | --- |
-| 1 | Member 1 → All | Initial `.pkt` and design | Topology matches design; all members can open the file |
-| 2 | Member 2 → Member 3, Member 1 | L2 verification | All VLANs/access ports correct; switch-to-switch trunks up; unused ports disabled |
-| 3 | Member 3 → Member 4, Member 5 | Routing verification | 4 subinterfaces up/up; 4 connected routes; `SW1 G0/1` trunking |
-| 4 | Member 4 → Member 5 | DHCP and initial ACL evidence | 8 valid leases; ACLs placed correctly; counters captured before blocks |
-| 5 | Member 5 → Member 1, All | Completed tests and report draft | Every test has actual result, evidence file, and tester |
-| 6 | Member 1 → Instructor | Final repository and demo | All 14 checklist items checked; reopened `.pkt` passes T12 |
+| 1 | Yahia (M1) → All | Initial `.pkt` and design | Topology matches design; all members can open the file |
+| 2 | Ahmed (M2) → Omar (M3), Yahia (M1) | L2 verification | All VLANs/access ports correct; switch-to-switch trunks up; unused ports disabled |
+| 3 | Omar (M3) → Abdallah (M4), Mohamed (M5) | Routing verification | 4 subinterfaces up/up; 4 connected routes; `SW1 G0/1` trunking |
+| 4 | Abdallah (M4) → Mohamed (M5) | DHCP and initial ACL evidence | 8 valid leases; ACLs placed correctly; counters captured before blocks |
+| 5 | Mohamed (M5) → Yahia (M1), All | Completed tests and report draft | Every test has actual result, evidence file, and tester |
+| 6 | Yahia (M1) → Instructor | Final repository and demo | All 14 checklist items checked; reopened `.pkt` passes T12 |
 
 If an acceptance condition is not met, the receiving member reports the exact failing check and returns it to the owner. Do not mark the handoff complete "for now".
 
@@ -206,7 +206,7 @@ git commit -m "config: verify SW1 trunk and VLAN assignments"
 git push -u origin member2-switching
 ```
 
-Then open a pull request on GitHub. Member 1 reviews and merges. For documentation and screenshots, a simple commit directly on a branch and PR is enough.
+Then open a pull request on GitHub. Yahia Hany (M1) reviews and merges. For documentation and screenshots, a simple commit directly on a branch and PR is enough.
 
 ### Commit message examples
 
@@ -218,15 +218,24 @@ Then open a pull request on GitHub. Member 1 reviews and merges. For documentati
 
 ### Binary `.pkt` conflict rule
 
-If two branches both modify `Hospital-Network-VLAN.pkt`, Git cannot merge them. Member 1 chooses the correct latest file, re-applies any missing text changes, saves a fresh `.pkt`, and commits it once. If you are not Member 1, do not push a modified main `.pkt` to `main`.
+If two branches both modify `Hospital-Network-VLAN.pkt`, Git cannot merge them. Yahia Hany (M1) chooses the correct latest file, re-applies any missing text changes, saves a fresh `.pkt`, and commits it once. If you are not Yahia, do not push a modified main `.pkt` to `main`.
 
 ## 6. Short kickoff message for the group chat
 
 > Hi team, our Hospital Network with VLAN Configuration repository is ready: https://github.com/OmarHesham2356/hospital-network-vlan-project
 >
-> Please read `README.md` and `docs/02-network-design.md` first. The topology, IP/VLAN plan, port assignments, and ready-to-apply device configs are all there. Member 2 handles switches/trunks, Member 3 handles Router-on-a-Stick, Member 4 handles DHCP and ACLs, Member 5 runs the tests and leads documentation, and I (Member 1) own the `.pkt` and integration.
+> Please read `README.md` and `docs/02-network-design.md` first. The topology, IP/VLAN plan, port assignments, and ready-to-apply device configs are all there.
 >
-> Rule: one topology, one addressing plan, and only Member 1 edits the main `.pkt` on `main`. Use your own branch and open a pull request. Please confirm your role and start with the files listed under your name in `docs/05-team-tasks.md`.
+> Our roles:
+> - **M1 — Yahia Hany:** Project Leader, design, `.pkt` owner, integration
+> - **M2 — Ahmed Abdelmaboud:** VLANs, access ports, and trunk configuration
+> - **M3 — Omar Hesham:** Router-on-a-Stick and inter-VLAN routing
+> - **M4 — Abdallah:** DHCP pools, exclusions, and ACLs
+> - **M5 — Mohamed Mamdouh:** PC setup, full test run, screenshots, and documentation lead
+>
+> Rule: one topology, one addressing plan, and only Yahia (M1) edits the main `.pkt` on `main`. Use your own branch and open a pull request. Please confirm your role and start with the files listed under your name in `docs/05-team-tasks.md`.
+>
+> — Yahia Hany (M1)
 
 The full role message with every task is in [`01-project-plan.md`](01-project-plan.md#7-message-to-send-to-the-team).
 

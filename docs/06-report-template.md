@@ -18,11 +18,11 @@
 
 | Team member | Student ID | Role |
 | --- | --- | --- |
-| [Member 1 name] | [ID] | Project Leader — Network Design and Integration |
-| [Member 2 name] | [ID] | VLAN and Switch Configuration |
-| [Member 3 name] | [ID] | Router and Inter-VLAN Routing |
-| [Member 4 name] | [ID] | DHCP and Network Access Control |
-| [Member 5 name] | [ID] | End Devices, Testing, and Documentation |
+| Yahia Hany | [ID] | M1 — Project Leader: Network Design and Integration |
+| Ahmed Abdelmaboud | [ID] | M2 — VLAN and Switch Configuration |
+| Omar Hesham | [ID] | M3 — Router and Inter-VLAN Routing |
+| Abdallah | [ID] | M4 — DHCP and Network Access Control |
+| Mohamed Mamdouh | [ID] | M5 — End Devices, Testing, and Documentation |
 
 ## Abstract
 
@@ -321,19 +321,19 @@ The project objectives are to:
 
 | Member | Technical contribution | Main commits / files | Evidence / test IDs | Presentation section |
 | --- | --- | --- | --- | --- |
-| [Member 1] | [Topology, `.pkt`, integration, final T12] | [files/commits] | [T01, T12, sign-off] | Introduction, design, conclusion |
-| [Member 2] | [Switch configs, VLANs, trunks, unused ports] | [files/commits] | [T02–T04] | VLANs and switching demo |
-| [Member 3] | [Router-on-a-Stick, subinterfaces, routing tests] | [files/commits] | [T05, T08–T09] | Routing demo |
-| [Member 4] | [DHCP pools, ACLs, counter verification] | [files/commits] | [T06, T10–T11] | DHCP and security demo |
-| [Member 5] | [PC setup, full test run, screenshots, report lead] | [files/commits] | [all tests, test record] | Testing results and lessons learned |
+| **Yahia Hany** (M1) | [Topology, `.pkt`, integration, final T12] | [files/commits] | [T01, T12, sign-off] | Introduction, design, conclusion |
+| **Ahmed Abdelmaboud** (M2) | [Switch configs, VLANs, trunks, unused ports] | [files/commits] | [T02–T04] | VLANs and switching demo |
+| **Omar Hesham** (M3) | [Router-on-a-Stick, subinterfaces, routing tests] | [files/commits] | [T05, T08–T09] | Routing demo |
+| **Abdallah** (M4) | [DHCP pools, ACLs, counter verification] | [files/commits] | [T06, T10–T11] | DHCP and security demo |
+| **Mohamed Mamdouh** (M5) | [PC setup, full test run, screenshots, report lead] | [files/commits] | [all tests, test record] | Testing results and lessons learned |
 
 **Individual reflections (one short paragraph each):**
 
-- **[Member 1]:** [What I contributed, what I learned about design/integration, what I would improve.]
-- **[Member 2]:** [What I contributed, what I learned about VLANs/trunks, what I would improve.]
-- **[Member 3]:** [What I contributed, what I learned about routing/802.1Q, what I would improve.]
-- **[Member 4]:** [What I contributed, what I learned about DHCP/ACLs, what I would improve.]
-- **[Member 5]:** [What I contributed, what I learned about testing/documentation, what I would improve.]
+- **Yahia Hany (M1):** [What I contributed, what I learned about design/integration, what I would improve.]
+- **Ahmed Abdelmaboud (M2):** [What I contributed, what I learned about VLANs/trunks, what I would improve.]
+- **Omar Hesham (M3):** [What I contributed, what I learned about routing/802.1Q, what I would improve.]
+- **Abdallah (M4):** [What I contributed, what I learned about DHCP/ACLs, what I would improve.]
+- **Mohamed Mamdouh (M5):** [What I contributed, what I learned about testing/documentation, what I would improve.]
 
 ### Appendix D — AI or external assistance disclosure (if required)
 
