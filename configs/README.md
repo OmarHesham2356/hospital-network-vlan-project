@@ -92,6 +92,7 @@ show running-config
 
 ! On the router
 show ip interface brief
+show ip route connected
 show ip dhcp binding
 show ip dhcp pool
 show access-lists

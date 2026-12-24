@@ -5,7 +5,7 @@ Store screenshots from the **final, tested** Packet Tracer file in this folder. 
 ```text
 screenshots/
 ├── switches/           # show vlan brief, show interfaces trunk, show interfaces status
-├── routing/            # show ip interface brief, show ip route connected, gateway/inter-VLAN pings
+├── routing/            # show ip interface brief, show ip route connected, show running-config (G0/0 stanzas)
 ├── services-security/  # show ip dhcp binding/pool, show access-lists before/after, failed pings
 ├── testing/            # PC IP Configuration, ipconfig, T07–T10 pings, tracert/simulation
 └── final/              # reopened .pkt after T12, final topology, final sign-off evidence

@@ -83,6 +83,8 @@ show running-config
 
 ### Omar Hesham (M3) — Router and Inter-VLAN Routing
 
+**Study companion:** [`08-m3-routing-workbook.md`](08-m3-routing-workbook.md) explains the routing concepts, records the offline static audit, and gives the Packet Tracer runbook, packet walkthroughs, and discussion Q&A.
+
 **Tasks**
 
 - [ ] Review the router subinterface and IP plan in `docs/02-network-design.md`.
@@ -92,7 +94,7 @@ show running-config
 - [ ] Confirm `SW1 G0/1` becomes a trunk once `R1 G0/0` is up.
 - [ ] Run `show ip interface brief`, `show ip route connected`, and `show running-config` (inspect the `G0/0` and subinterface sections).
 - [ ] After DHCP is working, run the T08 and T09 tests in `docs/04-test-plan.md` with Abdallah (M4) and Mohamed (M5).
-- [ ] Capture gateway and allowed inter-VLAN ping evidence in `screenshots/routing/`.
+- [ ] Capture router command evidence in `screenshots/routing/` and gateway/allowed inter-VLAN ping evidence in `screenshots/testing/` (per the naming table in `docs/04-test-plan.md`).
 - [ ] Explain how a packet from Admin to Patient is tagged, routed, and untagged.
 
 **Commands to be able to explain**

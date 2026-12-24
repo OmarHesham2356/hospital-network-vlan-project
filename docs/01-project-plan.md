@@ -248,6 +248,7 @@ Each member owns one technical area and contributes directly to the working proj
 
 - Router subinterface sections of [`configs/R1-HOSPITAL.cfg`](../configs/R1-HOSPITAL.cfg)
 - Tests `T05`, `T08`, and `T09` in [`04-test-plan.md`](04-test-plan.md)
+- [`08-m3-routing-workbook.md`](08-m3-routing-workbook.md) — M3 study and execution workbook
 
 ### M4 — Abdallah: DHCP and Network Access Control
 
@@ -350,7 +351,7 @@ The work follows this sequence. Do not let everyone independently build a differ
 | Switch configurations and port table | Ahmed Abdelmaboud (M2) | `configs/SW1-CORE.cfg`, `configs/SW2-ACCESS.cfg`, `configs/SW3-ACCESS.cfg` |
 | VLAN/trunk verification screenshots | Ahmed Abdelmaboud (M2) | `screenshots/switches/` |
 | Router-on-a-Stick configuration | Omar Hesham (M3) | `configs/R1-HOSPITAL.cfg` (router interfaces) |
-| Gateway and inter-VLAN ping evidence | Omar Hesham (M3) | `screenshots/routing/` |
+| Router verification evidence and gateway/inter-VLAN ping evidence | Omar Hesham (M3) | `screenshots/routing/` (show commands) and `screenshots/testing/` (T08/T09 pings) |
 | DHCP and ACL configuration | Abdallah (M4) | `configs/R1-HOSPITAL.cfg` (DHCP + ACL sections) |
 | DHCP lease and ACL verification screenshots | Abdallah (M4) | `screenshots/services-security/` |
 | PC setup, connectivity tests, ACL tests | Mohamed Mamdouh (M5) | `tests/test-results-template.md`, `screenshots/testing/` |
