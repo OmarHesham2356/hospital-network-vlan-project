@@ -4,7 +4,7 @@
 
 **Purpose:** This is your study and execution companion for the routing part of the hospital network. It explains the design in plain language, records the offline review and static audit that have already been done, gives the exact Packet Tracer steps to run once the team `.pkt` is available, and prepares you for the presentation and discussion questions.
 
-> **Honest status:** The review and text audit below are complete **offline**. No `.pkt` file, Packet Tracer output, or routing screenshot exists in this repository yet. Every Packet Tracer step, test, and screenshot in this workbook is **pending** until the team builds and tests the real `.pkt`. Nothing in this document is test evidence, and project checklist items stay unchecked until they are proven in Packet Tracer.
+> **Honest status:** The offline static audit **and** live Packet Tracer T05 routing verification (`R1-HOSPITAL` subinterfaces, connected routes, `show running-config` `G0/0` stanzas, and `SW1-CORE Gig0/1` trunk activation) are **complete** and committed in `02ca20a` with screenshots in `screenshots/routing/` and `screenshots/switches/`. Only **T08** (own-gateway pings) and **T09** (authorized inter-VLAN pings) remain **pending**, because they depend on M4's DHCP client leases on the PCs.
 
 ## 1. What is complete and what is still pending
 
@@ -12,14 +12,14 @@
 | --- | --- | --- |
 | Read the M3 role and deliverables in the project plan and team tasks | Complete (offline) | This workbook, Section 2 |
 | Cross-check `configs/R1-HOSPITAL.cfg` against `docs/02-network-design.md` | Complete (offline) | Section 6 |
-| Static audit of `G0/0`, the four subinterfaces, DHCP/gateway alignment, and the `SW1 G0/1` trunk | Complete (offline; text check only) | Section 6 |
-| Apply and verify `R1-HOSPITAL` inside the real Packet Tracer file | **Pending** — needs the base/integrated `.pkt` from Yahia (M1) and the Layer 2 gate from Ahmed (M2) | Section 7 |
-| T05 router verification and screenshots | **Pending** | Section 7.4, `screenshots/routing/` |
-| T08 default-gateway pings | **Pending** — needs DHCP leases from M4 | Section 7.4, `screenshots/testing/` |
-| T09 authorized inter-VLAN pings | **Pending** — needs DHCP and ACLs from M4 | Section 7.4, `screenshots/testing/` |
-| Handoff statement to Abdallah (M4) and Mohamed (M5) | **Pending actual evidence** | Section 7.5 |
+| Static audit of `G0/0`, the four subinterfaces, DHCP/gateway alignment, and the `SW1 G0/1` trunk | Complete (offline) | Section 6 |
+| Apply and verify `R1-HOSPITAL` inside `packet-tracer/Hospital-Network-VLAN.pkt` | **Complete (verified in Packet Tracer, commit `02ca20a`)** | Section 7.6, `packet-tracer/Hospital-Network-VLAN.pkt` |
+| T05 router verification and screenshots (`show ip interface brief`, `show ip route connected`, `show running-config`, `SW1-CORE` trunk) | **Complete (verified in Packet Tracer, commit `02ca20a`)** | `screenshots/routing/r1-show-ip-int-brief.png`, `r1-show-ip-route-connected.png`, `r1-show-running-g0-0.png`, `screenshots/switches/sw1-show-interfaces-trunk.png` |
+| T08 default-gateway pings | **Pending** — needs DHCP leases on PCs (M4/M5) | Section 7.4, `screenshots/testing/` |
+| T09 authorized inter-VLAN pings | **Pending** — needs DHCP leases and M4/M5 testing | Section 7.4, `screenshots/testing/` |
+| Handoff statement to Abdallah (M4) and Mohamed (M5) | **Ready for Routing Gate (T05 complete); T08/T09 follow after DHCP** | Section 7.5 |
 
-The configurations were **already correct for routing**; the offline review did not require changing `R1-HOSPITAL.cfg`. The remaining work is real Packet Tracer verification.
+The routing configuration in `configs/R1-HOSPITAL.cfg` was applied directly to `R1-HOSPITAL` without needing changes, and all T05 routing checks passed in Packet Tracer.
 
 ## 2. Your role in one minute
 
@@ -503,7 +503,24 @@ ping <destination PC IP>
 
 Do **not** send this until the actual checks above pass. Fill in the real values and link the real screenshots:
 
-> **Routing handoff (M3 → M4/M5):** Layer 2 gate received from Ahmed. `R1-HOSPITAL` is configured from `configs/R1-HOSPITAL.cfg`. `show ip interface brief` shows `G0/0` up/up with no IP and `G0/0.10`–`G0/0.40` up/up with `192.168.10.1`, `192.168.20.1`, `192.168.30.1`, `192.168.40.1` / `255.255.255.0`. `show ip route connected` shows all four `/24` connected routes. `SW1-CORE G0/1` is trunking with native VLAN 99 and allowed VLANs `10,20,30,40,99`. Each PC pings its own gateway once it has a lease. Evidence: `screenshots/routing/r1-show-ip-int-brief.png`, `screenshots/routing/r1-show-ip-route-connected.png`, `screenshots/routing/r1-show-running-g0-0.png`, and T08 screenshots in `screenshots/testing/`. Routing gate complete for M4/M5.
+> **Routing handoff (M3 → M4/M5):** Layer 2 gate received from Ahmed. `R1-HOSPITAL` is configured from `configs/R1-HOSPITAL.cfg`. `show ip interface brief` shows `G0/0` up/up with no IP and `G0/0.10`–`G0/0.40` up/up with `192.168.10.1`, `192.168.20.1`, `192.168.30.1`, `192.168.40.1` / `255.255.255.0`. `show ip route connected` shows all four `/24` connected routes. `SW1-CORE G0/1` is trunking with native VLAN 99 and allowed VLANs `10,20,30,40,99`. Evidence: `screenshots/routing/r1-show-ip-int-brief.png`, `screenshots/routing/r1-show-ip-route-connected.png`, `screenshots/routing/r1-show-running-g0-0.png`, and `screenshots/switches/sw1-show-interfaces-trunk.png`. Routing gate (T05) complete for M4/M5; T08/T09 gateway and inter-VLAN pings follow once PCs obtain DHCP leases.
+
+### 7.6 Recorded T05 Verification Results (Commit `02ca20a`)
+
+The following checks were executed and verified live in Cisco Packet Tracer on `packet-tracer/Hospital-Network-VLAN.pkt`:
+
+| Check | Command | Observed result | Evidence file |
+| --- | --- | --- | --- |
+| Physical & subinterface status | `show ip interface brief` (`R1-HOSPITAL`) | `G0/0` `unassigned` `up/up`; `G0/0.10`–`.40` `up/up` with `192.168.10.1`, `.20.1`, `.30.1`, `.40.1`; `G0/1`, `G0/2`, `Vlan1` `administratively down/down` | `screenshots/routing/r1-show-ip-int-brief.png` |
+| Directly connected routes | `show ip route connected` (`R1-HOSPITAL`) | Four `C` `/24` routes (`192.168.10.0/24`–`40.0/24`) on `GigabitEthernet0/0.10`–`.40` | `screenshots/routing/r1-show-ip-route-connected.png` |
+| Interface & ACL attachment config | `show running-config \| begin interface GigabitEthernet0/0` (`R1-HOSPITAL`) | `G0/0` `no ip address` (active); `.10`–`.40` have matching `encapsulation dot1Q 10/20/30/40`, `/24` gateway IPs, and `ip access-group ACL_VLAN10_IN`–`ACL_VLAN40_IN in` | `screenshots/routing/r1-show-running-g0-0.png` |
+| Router-facing trunk activation | `show interfaces trunk` (`SW1-CORE`) | `Gig0/1` `on` / `802.1q` / `trunking`, native `99`, allowed & STP forwarding `10,20,30,40,99` (alongside `Gig0/2` `10,20,99` and `Fa0/24` `30,40,99`) | `screenshots/switches/sw1-show-interfaces-trunk.png` |
+
+**Packet Tracer CLI notes to know for discussion:**
+
+- In `show running-config`, IOS displays `eq 67` in the ACL DHCP permit lines as `eq bootps` — that is normal (`bootps` is the standard IOS service name for UDP port 67).
+- `no shutdown` on `G0/0` is the active default in `show running-config`, so IOS omits `no shutdown` and shows `shutdown` only on the unused ports (`G0/1`, `G0/2`, `Vlan1`).
+- Using `show running-config | begin interface GigabitEthernet0/0` filters directly to the M3 interface block so all five stanzas fit cleanly in one screenshot.
 
 ## 8. Troubleshooting — M3 focus
 
@@ -675,7 +692,7 @@ If time permits, point to `screenshots/routing/` backups if live CLI output is s
 | What is a limitation of Router-on-a-Stick? | A single physical router link carries all inter-VLAN traffic in and out, so it is a bandwidth bottleneck and single point of failure; there is no redundancy. For eight PCs in Packet Tracer, it is more than sufficient. |
 | Does same-VLAN traffic pass through your router or ACLs? | No. `Lab-PC1` to `Lab-PC2` is switched by `SW3-ACCESS` inside VLAN 30 and never reaches `R1`. That is why intra-VLAN pings pass for all departments, including Reception ↔ Laboratory within the same VLAN. |
 | Did you configure DHCP and ACLs too? | The router file is one shared script, so I applied and verified the interface/routing sections. The DHCP pools, excluded addresses, ACL rules, and counter evidence are Abdallah's (M4) part; I confirm the correct ACL is attached inbound on each subinterface and that routing/gateway tests work with those ACLs in place. |
-| What did you actually verify so far? | Offline: I reviewed the design and router configuration and ran a static text audit confirming `G0/0` has no IP and is enabled, the four subinterfaces have the right `encapsulation dot1Q`/IP/mask/ACL, the DHCP gateways align, and `SW1 G0/1` is correctly configured as the trunk. Packet Tracer verification and screenshots are pending until the team `.pkt` is integrated. |
+| What did you actually verify so far? | Both offline audit and live Packet Tracer T05 verification: `R1-HOSPITAL` is configured and saved in `Hospital-Network-VLAN.pkt`; `show ip interface brief` confirms `G0/0` up/up (unassigned) and `.10`–`.40` up/up with the four `.1` gateways; `show ip route connected` confirms all four `/24` connected routes; `show running-config` confirms `dot1Q` encapsulation and inbound ACL attachments; and `SW1-CORE` `show interfaces trunk` confirms `Gig0/1` is trunking VLANs `10,20,30,40,99` with native `99`. All T05 screenshots are committed in `screenshots/routing/`. T08/T09 PC pings follow once M4/M5 enable DHCP on the PCs. |
 | If a PC can't ping its gateway, how do you troubleshoot? | Bottom-up: check `G0/0` is up/up and L1 cabling; check the subinterface is up/up with the right encap/IP; check the switch trunks carry the VLAN; check the PC's `ipconfig` has a lease and correct gateway; check the ACL gateway permit; retry once for ARP. |
 | How would you add a fifth department later? | Add a new VLAN and subnet on the switches/trunk, create a new subinterface with a matching `encapsulation dot1Q` and gateway IP, add a DHCP pool/default-router and ACL rules, update the trunk allowed lists, then update tests and docs together. |
 
@@ -717,20 +734,23 @@ Try these five tasks on paper; if you can do all five, you are ready for the dis
 - [x] Ran the static text audit; all checks passed offline (no Packet Tracer claim).
 - [x] Created this study and execution workbook.
 
-### Packet Tracer work (pending real evidence)
+### Packet Tracer work — Routing Gate (T05 complete, commit `02ca20a`)
 
-- [ ] Pull latest `main`, create `member3-routing` branch, and get the base/integrated `.pkt` from Yahia (M1).
-- [ ] Receive the Layer 2 gate from Ahmed (M2): all trunks correct, `SW1 G0/1`, `G0/2`, `Fa0/24` configured as designed.
-- [ ] Apply `configs/R1-HOSPITAL.cfg` in the `.pkt` (M1 integrates the main `.pkt`; M3 verifies) and confirm `write memory`.
-- [ ] `show ip interface brief` on `R1`: `G0/0` up/up with no IP; `G0/0.10`–`G0/0.40` up/up with the four gateway IPs; `G0/1`/`G0/2` admin down.
-- [ ] Save `screenshots/routing/r1-show-ip-int-brief.png`.
-- [ ] `show ip route connected` on `R1`: four `C` `/24` routes on the matching subinterfaces.
-- [ ] Save `screenshots/routing/r1-show-ip-route-connected.png`.
-- [ ] `show running-config` on `R1`: verify `G0/0` and all subinterface stanzas; save `screenshots/routing/r1-show-running-g0-0.png`.
-- [ ] `show interfaces trunk` on `SW1`: `G0/1` now trunking, native 99, allowed `10,20,30,40,99` (coordinate with M2 evidence).
+- [x] Pull latest `main` with M1's `.pkt` and M2's merged Layer 2 gate (`0fedf71`).
+- [x] Confirm Layer 2 gate on `SW1-CORE`: `G0/1`, `G0/2`, `Fa0/24` configured as designed.
+- [x] Apply `configs/R1-HOSPITAL.cfg` on `R1-HOSPITAL` in `packet-tracer/Hospital-Network-VLAN.pkt` and save with `write memory`.
+- [x] `show ip interface brief` on `R1`: `G0/0` up/up with no IP; `G0/0.10`–`G0/0.40` up/up with the four gateway IPs; `G0/1`/`G0/2` admin down.
+- [x] Save `screenshots/routing/r1-show-ip-int-brief.png`.
+- [x] `show ip route connected` on `R1`: four `C` `/24` routes on the matching subinterfaces.
+- [x] Save `screenshots/routing/r1-show-ip-route-connected.png`.
+- [x] `show running-config` on `R1`: verify `G0/0` and all subinterface stanzas; save `screenshots/routing/r1-show-running-g0-0.png`.
+- [x] `show interfaces trunk` on `SW1`: `G0/1` now trunking, native 99, allowed `10,20,30,40,99`; updated `screenshots/switches/sw1-show-interfaces-trunk.png`.
+
+### Post-DHCP verification (pending M4/M5)
+
 - [ ] After DHCP works: T08 own-gateway pings pass for all eight PCs; save evidence in `screenshots/testing/`.
 - [ ] After DHCP works: T09 authorized inter-VLAN pings pass 10/10 in both directions; save evidence in `screenshots/testing/` and report actual results to M5 for the official test record.
-- [ ] Send the completed routing handoff statement (Section 7.5) with actual results and screenshot paths to Abdallah (M4) and Mohamed (M5).
+- [ ] Send the final routing handoff update with T08/T09 screenshot paths to Abdallah (M4) and Mohamed (M5).
 
 > This checklist is for M3's own tracking. The repository-level completion checklist in `README.md` and the Gate checklists in `docs/03-implementation-guide.md` stay unchecked until the final `.pkt` and real evidence exist.
 
