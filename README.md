@@ -91,6 +91,7 @@ Same-VLAN traffic is switched at Layer 2 and does not pass through the router AC
 | [`docs/06-report-template.md`](docs/06-report-template.md) | Skeleton for the final project report |
 | [`docs/07-presentation-outline.md`](docs/07-presentation-outline.md) | Suggested live demonstration flow and slide outline |
 | [`docs/08-m3-routing-workbook.md`](docs/08-m3-routing-workbook.md) | M3 routing study and execution workbook: Router-on-a-Stick concepts, offline audit, Packet Tracer runbook, packet walkthroughs, and discussion preparation |
+| [`docs/09-m2-switching-workbook.md`](docs/09-m2-switching-workbook.md) | M2 switching study and execution workbook: VLAN/access/trunk concepts, offline `.pkt` and config audit, T02–T04 runbook, and handoff gate |
 | [`configs/`](configs/README.md) | Complete, paste-ready IOS configurations for `R1`, `SW1`, `SW2`, and `SW3` |
 | [`packet-tracer/README.md`](packet-tracer/README.md) | Device placement, cabling, naming, and `.pkt` file instructions |
 | [`screenshots/README.md`](screenshots/README.md) | Screenshot naming, folder structure, and evidence index for verification proof |
