@@ -51,6 +51,8 @@ This document turns the project plan into day-to-day team actions. Every member 
 
 ### Ahmed Abdelmaboud (M2) — VLAN and Switch Configuration
 
+**Study companion:** [`09-m2-switching-workbook.md`](09-m2-switching-workbook.md) explains the switching concepts, records the offline audit of the committed `.pkt` and the three switch configs, and gives the T02–T04 Packet Tracer runbook and handoff statement.
+
 **Tasks**
 
 - [ ] Review the VLAN and port plan in `docs/02-network-design.md`.
